@@ -1,0 +1,3612 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可頌🥐每日長高營養追蹤器 (4歲)｜Suivi nutritionnel quotidien pour la croissance de Maxence (4 ans)</title>
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --card-white: #FFFFFF;
+      --sage-primary: #3D6B4C;
+      --sage-hover: #2F553B;
+      --sage-light: #EBF3EE;
+      --sage-border: #C5D9CC;
+      --text-main: #232825;
+      --text-muted: #5F6963;
+      --text-light: #86918B;
+      --border-subtle: #E6E2DA;
+      --amber-bg: #FEF6E7;
+      --amber-text: #8A5300;
+      --amber-border: #F5D9A6;
+      --red-bg: #FDF0F1;
+      --red-text: #B8323C;
+      --red-border: #F5CFD2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(35, 40, 37, 0.05);
+      --shadow-md: 0 10px 30px rgba(35, 40, 37, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    /* 頂部標題欄 */
+    header.app-header {
+      background-color: var(--card-white);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 14px 16px;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--sage-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .app-title-fr {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--sage-primary);
+      margin-top: 2px;
+    }
+
+    /* 雲端同步狀態列 */
+    .sync-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #F2EFE9;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .sync-pill.syncing {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .sync-pill.synced {
+      background: #E7F5EC;
+      color: #215935;
+      border-color: #BCE0C8;
+    }
+
+    .sync-pill.error {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 主容器 */
+    main.container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-title span.fr {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 按鈕樣式 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--sage-primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-soft {
+      background: var(--sage-light);
+      color: var(--sage-primary);
+      border: 1px solid var(--sage-border);
+    }
+
+    .btn-soft:hover {
+      background: #DFECE4;
+    }
+
+    .btn-neutral {
+      background: #F2EFE9;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-neutral:hover {
+      background: #E8E3DA;
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .btn-sky {
+      background: #EAF4FA;
+      color: #1D668E;
+      border: 1px solid #C2E0F2;
+    }
+
+    .btn-danger-soft {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    /* 標準切換列 */
+    .standards-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .std-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #F2EFE9;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+
+    .std-btn.active {
+      background: var(--sage-primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(61, 107, 76, 0.25);
+    }
+
+    /* 每日協同與安全提醒列 */
+    .daily-alerts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    /* 14項營養進度條網格：手機2欄、桌面4欄 */
+    .nutrients-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .nutrients-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 11px;
+      }
+    }
+
+    .nutrient-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .nutrient-item.done {
+      background: #F4FAF6;
+      border-color: #C7E3D0;
+    }
+
+    .nutrient-item.warn-high {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .nutrient-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .nutrient-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .nutrient-name span.fr-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-done {
+      background: #DFF2E5;
+      color: #235B37;
+    }
+
+    .status-pending {
+      background: #EFECE6;
+      color: var(--text-muted);
+    }
+
+    .status-warn {
+      background: #FADBD8;
+      color: #A93226;
+    }
+
+    .nutrient-numbers {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.74rem;
+    }
+
+    .nutrient-numbers strong {
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .nutrient-remain {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #E5E0D7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 日期與快捷工具列 */
+    .toolbar-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-input {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D4CFC5;
+      background: var(--bg-cream);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .action-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 備份與匯出列 */
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .backup-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 四餐卡片 */
+    .meals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .meal-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .meal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meal-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .meal-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .meal-title span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .synergy-banners {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .banner-green {
+      background: #E7F5EC;
+      color: #215935;
+      border: 1px solid #BCE0C8;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .banner-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .banner-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .empty-meal-box {
+      border: 1.5px dashed #D8D3C9;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+
+    .empty-meal-box:hover {
+      border-color: var(--sage-primary);
+      color: var(--sage-primary);
+      background: var(--sage-light);
+    }
+
+    .food-log-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #F0ECE4;
+    }
+
+    .food-log-row:last-child {
+      border-bottom: none;
+    }
+
+    .food-log-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .portion-tag {
+      display: inline-block;
+      background: #F0ECE4;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .food-log-macros {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .btn-delete {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--text-light);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-delete:hover {
+      background: var(--red-bg);
+      color: #C83743;
+    }
+
+    .meal-subtotal {
+      margin-top: 8px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    /* 彈出視窗 Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 30, 27, 0.52);
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--card-white);
+      width: 100%;
+      max-width: 660px;
+      max-height: 92vh;
+      border-radius: 24px 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: 24px;
+      }
+    }
+
+    .modal-head {
+      padding: 15px 18px;
+      background: var(--bg-cream);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #E8E3DA;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--card-white);
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 表單格子 */
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .target-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #D4CFC5;
+      background: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* 分類膠囊 */
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #F0ECE4;
+      color: var(--text-muted);
+    }
+
+    .cat-pill.active {
+      background: var(--text-main);
+      color: #fff;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D4CFC5;
+      background: var(--bg-cream);
+      font-size: 0.88rem;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (min-width: 520px) {
+      .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .food-option {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .food-option.selected {
+      border-color: var(--sage-primary);
+      background: var(--sage-light);
+      box-shadow: inset 0 0 0 1px var(--sage-primary);
+    }
+
+    .food-option-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .food-option-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* 份量設定框 */
+    .portion-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid #D4CFC5;
+      color: var(--text-main);
+    }
+
+    .preset-btn.active {
+      background: var(--sage-primary);
+      color: #fff;
+      border-color: var(--sage-primary);
+    }
+
+    .weight-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      padding: 8px 9px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid #D4CFC5;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .weight-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .weight-input-wrap input {
+      width: 100%;
+      padding: 8px 34px 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #BFC8C2;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #fff;
+    }
+
+    .weight-unit {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    /* 14項即時預覽格 */
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    @media (min-width: 520px) {
+      .preview-strip {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .preview-cell {
+      padding: 2px;
+    }
+
+    .preview-cell span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .preview-cell strong {
+      font-size: 0.76rem;
+      color: var(--text-main);
+    }
+
+    /* 雲端設定彈窗專用樣式 */
+    .sync-card-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sync-btn-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .sync-btn-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sync-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+
+    /* 底部浮動快捷按鈕 */
+    .fab-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 25;
+    }
+
+    .fab-btn {
+      background: var(--sage-primary);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(61, 107, 76, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fab-btn:hover {
+      background: var(--sage-hover);
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #232825;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部雙語主標題與雲端狀態欄（已移除副標題） -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-row">
+        <div class="app-icon">🥐</div>
+        <div>
+          <h1 class="app-title">
+            可頌🥐每日長高營養追蹤器 (4歲)
+            <span class="app-title-fr">｜Suivi nutritionnel quotidien pour la croissance de Maxence (4 ans)</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Google 試算表雲端同步狀態列 -->
+      <div class="sync-bar">
+        <div id="sync-status-pill" class="sync-pill">⚪ 本機模式 (未連結雲端)</div>
+        <div class="sync-actions">
+          <button type="button" id="btn-sync-now" class="btn btn-soft" onclick="manualSyncNow()" style="display:none;">🔄 立即同步</button>
+          <button type="button" class="btn btn-sky" onclick="openSyncModal()">☁️ 雲端同步設定</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 區塊一：今日營養達標總覽 (14項營養素) -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">
+          📊 今日營養達標總覽 <span class="fr">｜Objectifs nutritionnels du jour</span>
+        </h2>
+        <span id="achieved-badge" class="status-pill status-pending">0 / 14 項達標</span>
+      </div>
+
+      <!-- 標準切換與自訂目標 -->
+      <div class="standards-bar">
+        <button type="button" id="btn-std-tw" class="std-btn active" onclick="setStandard('TW')">台灣衛福部 4–6 歲</button>
+        <button type="button" id="btn-std-eu" class="std-btn" onclick="setStandard('EU')">歐盟 EFSA 4–6 歲</button>
+        <button type="button" class="btn btn-neutral" onclick="openTargetsModal()">⚙️ 自訂目標</button>
+      </div>
+
+      <!-- 每日營養協同與上限安全提醒 -->
+      <div id="daily-alerts" class="daily-alerts"></div>
+
+      <!-- 14 項營養素進度條 -->
+      <div id="nutrients-grid" class="nutrients-grid"></div>
+    </section>
+
+    <!-- 區塊二：每日四餐飲食明細 -->
+    <section class="card">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <h2 class="section-title">
+          🍽️ 每日四餐飲食明細 <span class="fr">｜Détail des 4 repas de la journée</span>
+        </h2>
+      </div>
+
+      <!-- 日期選擇器與操作按鈕 -->
+      <div class="toolbar-card">
+        <div class="date-controls">
+          <button type="button" class="btn btn-neutral" onclick="shiftDate(-1)">◀</button>
+          <input type="date" id="date-selector" class="date-input" onchange="onDateChange(this.value)" />
+          <button type="button" class="btn btn-neutral" onclick="shiftDate(1)">▶</button>
+          <button type="button" class="btn btn-soft" onclick="jumpToToday()">今天</button>
+        </div>
+
+        <div class="action-controls">
+          <button type="button" class="btn btn-amber" onclick="copyYesterdayMeals()">🔄 帶入昨日</button>
+          <button type="button" class="btn btn-primary" onclick="copyDailyReport()">📋 複製統計</button>
+          <button type="button" id="btn-clear-day" class="btn btn-danger-soft" onclick="handleClearDayClick()">🗑️ 清空今日</button>
+        </div>
+      </div>
+
+      <!-- 四餐卡片清單 -->
+      <div id="meals-list" class="meals-list"></div>
+
+      <!-- 備份與 Excel 匯出工具列 -->
+      <div class="backup-bar">
+        <span class="backup-label">📁 資料備份與報表匯出（含全部 14 項營養素）：</span>
+        <div class="action-controls">
+          <button type="button" class="btn btn-neutral" onclick="exportBackupJSON()">💾 匯出備份</button>
+          <button type="button" class="btn btn-neutral" onclick="triggerImportJSON()">📂 匯入備份</button>
+          <button type="button" class="btn btn-soft" onclick="exportExcelCSV()">📊 匯出 Excel</button>
+          <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" onchange="handleImportJSONFile(event)" />
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 浮動快速新增按鈕 -->
+  <div class="fab-wrap">
+    <button type="button" class="fab-btn" onclick="openFoodModal('早餐')">
+      <span>＋</span> 記錄飲食
+    </button>
+  </div>
+
+  <!-- ================= 彈窗一：新增食物與自訂食材 ================= -->
+  <div id="food-modal" class="modal-backdrop" onclick="if(event.target===this) closeFoodModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modal-title">新增食物至早餐</h3>
+        <button type="button" class="modal-close" onclick="closeFoodModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 分類標籤 -->
+        <div id="cat-tabs" class="cat-tabs"></div>
+
+        <!-- 搜尋列 -->
+        <input type="text" id="food-search" class="search-box" placeholder="搜尋中法文食材或品牌（例如：鱈魚、Cabillaud、Möller's、K2、可頌、玉米...）" oninput="renderFoodOptions()" />
+
+        <!-- 預設食材清單區域 -->
+        <div id="food-picker-section" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="food-grid" class="food-grid"></div>
+
+          <!-- 份量設定與即時營養預覽 -->
+          <div class="portion-box">
+            <div>
+              <div id="selected-food-label" style="font-weight:700; font-size:0.92rem;">請選擇食材</div>
+              <div id="selected-food-hint" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;"></div>
+            </div>
+
+            <!-- 快捷份量按鈕 -->
+            <div>
+              <div style="font-size:0.75rem; font-weight:600; color:var(--text-muted); margin-bottom:5px;">快捷份量（手掌 / 飯碗 / 顆數 / 滴數）：</div>
+              <div id="preset-buttons" class="preset-row"></div>
+            </div>
+
+            <!-- 數量微調器 -->
+            <div>
+              <div style="font-size:0.75rem; font-weight:600; color:var(--text-muted); margin-bottom:5px;">精準份量調整：</div>
+              <div class="weight-stepper" id="stepper-controls"></div>
+            </div>
+
+            <!-- 14項即時營養預覽 -->
+            <div id="live-preview" class="preview-strip"></div>
+          </div>
+        </div>
+
+        <!-- 自訂新食材表單區域 -->
+        <div id="custom-creator-section" style="display:none; background:var(--bg-cream); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px;">
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">＋ 建立自訂食材 / 營養品</div>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">單位選 g 或 ml 時請填「每 100g / 100ml」含量；選「滴」時請填「每 100 滴」含量（例如每滴 15µg 則填 1500）。</div>
+          <div class="target-grid">
+            <div class="field-group" style="grid-column: span 2;">
+              <label>食材名稱 *</label>
+              <input type="text" id="cf-name" placeholder="例如：法式起司條 / 兒童綜合滴劑" />
+            </div>
+            <div class="field-group">
+              <label>計量單位</label>
+              <select id="cf-unit">
+                <option value="g">克 (g)</option>
+                <option value="ml">毫升 (ml)</option>
+                <option value="滴">滴 (gouttes)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>預設份量名稱</label>
+              <input type="text" id="cf-preset-name" value="1份" />
+            </div>
+            <div class="field-group">
+              <label>預設數量</label>
+              <input type="number" id="cf-preset-g" value="50" min="0.5" step="0.5" />
+            </div>
+            <div class="field-group">
+              <label>蛋白質 Protéines (g)</label>
+              <input type="number" id="cf-pro" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>膳食纖維 Fibres (g)</label>
+              <input type="number" id="cf-fib" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>鈣 Calcium (mg)</label>
+              <input type="number" id="cf-ca" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>鎂 Magnésium (mg)</label>
+              <input type="number" id="cf-mg" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>鐵 Fer (mg)</label>
+              <input type="number" id="cf-fe" value="0" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label>鋅 Zinc (mg)</label>
+              <input type="number" id="cf-zn" value="0" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label>維他命C Vit C (mg)</label>
+              <input type="number" id="cf-vc" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>維他命D Vit D (IU)</label>
+              <input type="number" id="cf-vd" value="0" min="0" step="1" />
+            </div>
+            <div class="field-group">
+              <label>維他命A Vit A (µg)</label>
+              <input type="number" id="cf-va" value="0" min="0" step="1" />
+            </div>
+            <div class="field-group">
+              <label>維他命K2 Vit K2 (µg)</label>
+              <input type="number" id="cf-vk2" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>碘 Iode (µg)</label>
+              <input type="number" id="cf-iod" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>維生素B12 Vit B12 (µg)</label>
+              <input type="number" id="cf-vb12" value="0" min="0" step="0.01" />
+            </div>
+            <div class="field-group">
+              <label>葉酸 B9 Folates (µg)</label>
+              <input type="number" id="cf-vb9" value="0" min="0" step="0.1" />
+            </div>
+            <div class="field-group">
+              <label>Omega-3 DHA/EPA (mg)</label>
+              <input type="number" id="cf-o3" value="0" min="0" step="1" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="createCustomFood()">儲存至自訂食材庫</button>
+        </div>
+      </div>
+
+      <div id="modal-footer" class="modal-foot">
+        <button type="button" class="btn btn-neutral" onclick="closeFoodModal()">取消</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="confirmAddFood()">✅ 確認加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗二：自訂 14 項每日營養目標 ================= -->
+  <div id="targets-modal" class="modal-backdrop" onclick="if(event.target===this) closeTargetsModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>⚙️ 自訂 4 歲每日營養目標（全部 14 項）</h3>
+        <button type="button" class="modal-close" onclick="closeTargetsModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="targets-form-grid" class="target-grid"></div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-neutral" onclick="closeTargetsModal()">取消</button>
+        <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveEditedTargets()">💾 儲存全部目標</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗三：Google 試算表雲端同步設定 ================= -->
+  <div id="sync-modal" class="modal-backdrop" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>☁️ Google 試算表雲端同步設定</h3>
+        <button type="button" class="modal-close" onclick="closeSyncModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="sync-card-box">
+          <div class="field-group">
+            <label>Google Apps Script 網頁應用程式網址 (Web App URL) *</label>
+            <input type="url" id="sync-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+
+          <div class="field-group">
+            <label>家庭同步密碼 PIN（選填，建議設定如 maxence2026）</label>
+            <input type="text" id="sync-pin-input" placeholder="maxence2026" />
+          </div>
+
+          <div class="sync-btn-stack">
+            <button type="button" class="btn btn-primary" onclick="saveAndPullFromCloud()">⬇️ 儲存並從雲端載入</button>
+            <button type="button" class="btn btn-soft" onclick="saveAndPushToCloud()">⬆️ 儲存並上傳本機資料至雲端</button>
+            <button type="button" class="btn btn-sky" onclick="copyOneClickSyncLink()">🔗 複製一鍵同步連結 (傳給手機/家人)</button>
+            <button type="button" class="btn btn-danger-soft" onclick="disconnectCloudSync()">🔌 斷開雲端連結</button>
+          </div>
+        </div>
+
+        <div class="sync-note">
+          <strong>💡 多裝置自動同步說明：</strong><br />
+          1. 貼上 Google Apps Script 部署後的 <code>/exec</code> 網址與家庭 PIN，按「⬆️ 儲存並上傳本機資料至雲端」。<br />
+          2. 點選「🔗 複製一鍵同步連結」，傳給先生或另一支手機點開即可自動完成綁定，之後雙方新增或修改任何餐點都會自動同步到同一份 Google 試算表。
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-neutral" style="width:100%;" onclick="closeSyncModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 訊息條 -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==========================================
+    // 1. 安全的本機儲存封裝 (沙盒 iframe 零報錯)
+    // ==========================================
+    const memoryStorage = {};
+    function safeGetItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    }
+    function safeSetItem(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        memoryStorage[key] = val;
+      }
+    }
+    function safeRemoveItem(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        delete memoryStorage[key];
+      }
+    }
+
+    // ==========================================
+    // 2. 14 項營養素標準與完整中法雙語食材資料庫
+    // ==========================================
+    const STANDARDS = {
+      TW: {
+        ca: 600,
+        mg: 100,
+        fe: 10,
+        zn: 5,
+        vc: 50,
+        pro: 30,
+        fib: 15,
+        vd: 400,
+        va: 400,
+        vk2: 45,
+        iod: 90,
+        vb12: 1.2,
+        vb9: 200,
+        o3: 250
+      },
+      EU: {
+        ca: 800,
+        mg: 170,
+        fe: 7,
+        zn: 5.5,
+        vc: 30,
+        pro: 20,
+        fib: 14,
+        vd: 600,
+        va: 300,
+        vk2: 45,
+        iod: 90,
+        vb12: 1.5,
+        vb9: 140,
+        o3: 250
+      }
+    };
+
+    const NUTRIENTS = [
+      { key: "ca", label: "鈣", fr: "Calcium", unit: "mg", icon: "🦴", color: "#2B8CBE", decimals: 0 },
+      { key: "mg", label: "鎂", fr: "Magnésium", unit: "mg", icon: "🌿", color: "#3D6B4C", decimals: 0 },
+      { key: "fe", label: "鐵", fr: "Fer", unit: "mg", icon: "🩸", color: "#D64550", decimals: 1 },
+      { key: "zn", label: "鋅", fr: "Zinc", unit: "mg", icon: "⚡", color: "#D9822B", decimals: 1 },
+      { key: "vc", label: "維他命 C", fr: "Vitamine C", unit: "mg", icon: "🍊", color: "#E66C2C", decimals: 0 },
+      { key: "pro", label: "蛋白質", fr: "Protéines", unit: "g", icon: "🥩", color: "#8E44AD", decimals: 1 },
+      { key: "fib", label: "膳食纖維", fr: "Fibres", unit: "g", icon: "🌾", color: "#5D8A3C", decimals: 1 },
+      { key: "vd", label: "維他命 D", fr: "Vitamine D", unit: "IU", icon: "☀️", color: "#E09F1F", decimals: 0 },
+      { key: "va", label: "維他命 A", fr: "Vitamine A", unit: "µg", icon: "🥕", color: "#D35400", decimals: 0 },
+      { key: "vk2", label: "維他命 K2", fr: "Vitamine K2", unit: "µg", icon: "🍃", color: "#1E8449", decimals: 1 },
+      { key: "iod", label: "碘", fr: "Iode", unit: "µg", icon: "🌊", color: "#1F618D", decimals: 0 },
+      { key: "vb12", label: "維生素 B12", fr: "Vitamine B12", unit: "µg", icon: "🧬", color: "#9B2C63", decimals: 2 },
+      { key: "vb9", label: "葉酸 (B9)", fr: "Folates", unit: "µg", icon: "🥬", color: "#2874A6", decimals: 0 },
+      { key: "o3", label: "Omega-3 (DHA/EPA)", fr: "Oméga-3", unit: "mg", icon: "🐟", color: "#117864", decimals: 0 }
+    ];
+
+    const MEALS = [
+      { id: "早餐", fr: "Petit-déjeuner", icon: "🌅" },
+      { id: "午餐", fr: "Déjeuner", icon: "☀️" },
+      { id: "晚餐", fr: "Dîner", icon: "🌙" },
+      { id: "點心時間", fr: "Goûter", icon: "🍎" }
+    ];
+
+    const CATEGORIES = [
+      "全部",
+      "保健/油脂",
+      "主食/烘焙",
+      "魚類/海鮮",
+      "肉/蛋/奶/豆",
+      "堅果/種子",
+      "蔬菜/海藻",
+      "水果",
+      "自訂食材"
+    ];
+
+    // 完整食材庫（每 100g / 100ml / 100滴 含量）
+    const PRESET_FOODS = [
+      // === 1. 保健/油脂 ===
+      {
+        id: "mollers_natural",
+        name: "挪威 Möller's 鱈魚肝油 (原味 Natural)｜Huile de foie de morue Möller's",
+        cat: "保健/油脂",
+        unit: "ml",
+        per100: { ca: 0, mg: 0, fe: 0, zn: 0, vc: 0, pro: 0, fib: 0, vd: 8000, va: 5000, vk2: 0, iod: 0, vb12: 0, vb9: 0, o3: 20000 },
+        hint: "5ml（1茶匙）含 400 IU 維他命 D3、250 µg 維他命 A 及 1000 mg Omega-3 (DHA+EPA)。每日上限 5ml，請隨餐服用。",
+        presets: [
+          { label: "每日1茶匙 (5ml)", g: 5 },
+          { label: "半茶匙 (2.5ml)", g: 2.5 }
+        ]
+      },
+      {
+        id: "mollers_lemon",
+        name: "挪威 Möller's 鱈魚肝油 (檸檬口味 Lemon)｜Huile de foie de morue Möller's Citron",
+        cat: "保健/油脂",
+        unit: "ml",
+        per100: { ca: 0, mg: 0, fe: 0, zn: 0, vc: 0, pro: 0, fib: 0, vd: 8000, va: 5000, vk2: 0, iod: 0, vb12: 0, vb9: 0, o3: 20000 },
+        hint: "5ml（1茶匙）含 400 IU 維他命 D3、250 µg 維他命 A 及 1000 mg Omega-3 (DHA+EPA)。天然檸檬清香好入口，每日上限 5ml。",
+        presets: [
+          { label: "每日1茶匙 (5ml)", g: 5 },
+          { label: "半茶匙 (2.5ml)", g: 2.5 }
+        ]
+      },
+      {
+        id: "dplantes_k2",
+        name: "D.Plantes 維生素 K2 MK-7 滴劑 (15µg/滴)｜Vitamine K2 MK-7 D.Plantes",
+        cat: "保健/油脂",
+        unit: "滴",
+        per100: { ca: 0, mg: 0, fe: 0, zn: 0, vc: 0, pro: 0, fib: 0, vd: 0, va: 0, vk2: 1500, iod: 0, vb12: 0, vb9: 0, o3: 0 },
+        hint: "油基植物來源 MK-7，每 1 滴含 15 µg K2（3 滴 = 45 µg），協助將血液中的鈣質精準導向骨骼沉積。",
+        presets: [
+          { label: "1滴 (15µg)", g: 1 },
+          { label: "2滴 (30µg)", g: 2 },
+          { label: "3滴 (45µg)", g: 3 }
+        ]
+      },
+      {
+        id: "vit_d3_drops",
+        name: "維生素 D3 滴劑 (400 IU/滴)｜Vitamine D3 gouttes",
+        cat: "保健/油脂",
+        unit: "滴",
+        per100: { ca: 0, mg: 0, fe: 0, zn: 0, vc: 0, pro: 0, fib: 0, vd: 40000, va: 0, vk2: 0, iod: 0, vb12: 0, vb9: 0, o3: 0 },
+        hint: "無添加維生素 A 的純 D3 滴劑，適合未喝鱈魚肝油的日子單獨補充。",
+        presets: [
+          { label: "1滴 (400IU)", g: 1 },
+          { label: "2滴 (800IU)", g: 2 }
+        ]
+      },
+      {
+        id: "butter",
+        name: "奶油 (無鹽/微鹽)｜Beurre doux / demi-sel",
+        cat: "保健/油脂",
+        unit: "g",
+        per100: { ca: 15, mg: 2, fe: 0.1, zn: 0.1, vc: 0, pro: 0.7, fib: 0, vd: 44, va: 700, vk2: 15, iod: 3, vb12: 0.2, vb9: 3, o3: 30 },
+        hint: "草飼乳脂天然含有維他命 A 與少量 K2，適量抹麵包或烹調可幫助脂溶性維生素吸收。",
+        presets: [
+          { label: "抹麵包1小塊 (5g)", g: 5 },
+          { label: "料理用 (10g)", g: 10 }
+        ]
+      },
+      {
+        id: "honey",
+        name: "蜂蜜｜Miel",
+        cat: "保健/油脂",
+        unit: "g",
+        per100: { ca: 6, mg: 2, fe: 0.4, zn: 0.2, vc: 0.5, pro: 0.4, fib: 0.2, vd: 0, va: 0, vk2: 0, iod: 0.5, vb12: 0, vb9: 2, o3: 0 },
+        hint: "1歲以上幼兒可適量塗抹麵包或拌無糖優格。",
+        presets: [
+          { label: "1小茶匙 (5g)", g: 5 },
+          { label: "1湯匙 (10g)", g: 10 }
+        ]
+      },
+
+      // === 2. 主食/烘焙 ===
+      {
+        id: "white_rice",
+        name: "煮好的白飯｜Riz blanc cuit",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 5, mg: 12, fe: 0.2, zn: 0.5, vc: 0, pro: 2.7, fib: 0.4, vd: 0, va: 0, vk2: 0, iod: 1, vb12: 0, vb9: 3, o3: 0 },
+        hint: "日常能量基礎，煮飯時可混入少量藜麥或胚芽米增加鎂與纖維。",
+        presets: [
+          { label: "半碗飯 (80g)", g: 80 },
+          { label: "七分滿碗 (120g)", g: 120 },
+          { label: "一平碗 (160g)", g: 160 }
+        ]
+      },
+      {
+        id: "coquillettes_barilla",
+        name: "煮好的通心粉 Coquillettes (Barilla)｜Coquillettes cuites Barilla",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 8, mg: 18, fe: 0.6, zn: 0.5, vc: 0, pro: 4.8, fib: 1.4, vd: 0, va: 0, vk2: 0, iod: 1, vb12: 0, vb9: 7, o3: 0 },
+        hint: "杜蘭小麥通心粉，蛋白質含量高於白米，適合拌奶油、起司粉或肉醬。",
+        presets: [
+          { label: "半碗 (80g)", g: 80 },
+          { label: "兒童一盤 (120g)", g: 120 }
+        ]
+      },
+      {
+        id: "potato_cooked",
+        name: "煮好的馬鈴薯｜Pomme de terre cuite",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 5, mg: 22, fe: 0.3, zn: 0.3, vc: 13, pro: 2.0, fib: 1.8, vd: 0, va: 0, vk2: 0, iod: 1, vb12: 0, vb9: 15, o3: 0 },
+        hint: "澱粉構造能保護維他命 C 減少烹調流失，是溫和又補鎂的主食。",
+        presets: [
+          { label: "半顆中型 (80g)", g: 80 },
+          { label: "1顆中型 (150g)", g: 150 }
+        ]
+      },
+      {
+        id: "sweet_potato_cooked",
+        name: "煮好的地瓜｜Patate douce cuite",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 27, mg: 18, fe: 0.6, zn: 0.2, vc: 16, pro: 1.6, fib: 3.0, vd: 0, va: 787, vk2: 0, iod: 2, vb12: 0, vb9: 11, o3: 0 },
+        hint: "富含 β-胡蘿蔔素（安全植物性維他命 A 前驅物，不會造成過量中毒）與膳食纖維。",
+        presets: [
+          { label: "半條小地瓜 (80g)", g: 80 },
+          { label: "1條小地瓜 (150g)", g: 150 }
+        ]
+      },
+      {
+        id: "pain_levain",
+        name: "天然酵母酸種麵包｜Pain au levain",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 20, mg: 32, fe: 1.5, zn: 1.0, vc: 0, pro: 8.5, fib: 3.5, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 28, o3: 0 },
+        hint: "長時間天然發酵能分解植酸，讓麵包裡的鐵、鋅與鎂更容易被幼兒吸收。",
+        presets: [
+          { label: "1薄片 (30g)", g: 30 },
+          { label: "1厚片 (50g)", g: 50 }
+        ]
+      },
+      {
+        id: "croissant",
+        name: "可頌｜Croissant au beurre",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 35, mg: 20, fe: 1.2, zn: 0.7, vc: 0, pro: 8.2, fib: 2.4, vd: 12, va: 180, vk2: 4, iod: 6, vb12: 0.2, vb9: 25, o3: 10 },
+        hint: "Maxence 最愛的法式經典可頌！純奶油製作含有天然維他命 A 與少量 K2。",
+        presets: [
+          { label: "迷你可頌1個 (30g)", g: 30 },
+          { label: "標準可頌1個 (55g)", g: 55 }
+        ]
+      },
+      {
+        id: "pain_chocolat",
+        name: "巧克力可頌｜Pain au chocolat",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 38, mg: 38, fe: 2.1, zn: 0.9, vc: 0, pro: 7.8, fib: 3.1, vd: 10, va: 150, vk2: 3, iod: 6, vb12: 0.2, vb9: 22, o3: 8 },
+        hint: "可可含有天然鎂與鐵，適合當作假日早餐或下午點心。",
+        presets: [
+          { label: "迷你1個 (35g)", g: 35 },
+          { label: "標準1個 (65g)", g: 65 }
+        ]
+      },
+      {
+        id: "oats",
+        name: "燕麥片 (乾重)｜Flocons d'avoine",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 54, mg: 138, fe: 4.3, zn: 3.6, vc: 0, pro: 13.5, fib: 10.0, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 32, o3: 0 },
+        hint: "全穀類高纖高鎂主力，煮牛奶燕麥粥可同時補鈣、鎂與鋅。",
+        presets: [
+          { label: "3湯匙 (25g)", g: 25 },
+          { label: "半碗 (40g)", g: 40 }
+        ]
+      },
+      {
+        id: "quinoa",
+        name: "煮熟藜麥｜Quinoa cuit",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 17, mg: 64, fe: 1.5, zn: 1.1, vc: 0, pro: 4.4, fib: 2.8, vd: 0, va: 1, vk2: 0, iod: 2, vb12: 0, vb9: 42, o3: 30 },
+        hint: "完全蛋白全穀物，混入白飯煮可大幅提升鎂與葉酸。",
+        presets: [
+          { label: "2湯匙 (30g)", g: 30 },
+          { label: "半碗 (85g)", g: 85 },
+          { label: "1碗 (160g)", g: 160 }
+        ]
+      },
+      {
+        id: "couscous_cooked",
+        name: "煮熟的北非小米｜Couscous / Semoule cuite",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 8, mg: 8, fe: 0.4, zn: 0.3, vc: 0, pro: 3.8, fib: 1.4, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 15, o3: 5 },
+        hint: "顆粒細軟好消化，法國兒童餐常見主食，適合搭配燉蔬菜與鷹嘴豆。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (80g)", g: 80 },
+          { label: "1碗 (150g)", g: 150 }
+        ]
+      },
+      {
+        id: "blinis_labeyrie",
+        name: "迷你法式薄餅 Blinis (Labeyrie Cocktails 24片)｜Blinis cocktails Labeyrie",
+        cat: "主食/烘焙",
+        unit: "g",
+        per100: { ca: 55, mg: 15, fe: 1.1, zn: 0.6, vc: 0, pro: 7.2, fib: 1.8, vd: 12, va: 35, vk2: 1, iod: 8, vb12: 0.35, vb9: 22, o3: 180 },
+        hint: "Labeyrie 24片裝每片約 7g（一盒 168g），含菜籽油植物性 Omega-3，抹起司醬或配鮭魚很適合當點心。",
+        presets: [
+          { label: "2片 (14g)", g: 14 },
+          { label: "3片 (21g)", g: 21 },
+          { label: "4片 (28g)", g: 28 },
+          { label: "5片 (35g)", g: 35 }
+        ]
+      },
+
+      // === 3. 魚類/海鮮 ===
+      {
+        id: "poisson_pane",
+        name: "煮熟的酥炸魚排｜Poisson pané cuit",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 25, mg: 22, fe: 0.6, zn: 0.5, vc: 0, pro: 12.5, fib: 1.5, vd: 35, va: 12, vk2: 0, iod: 65, vb12: 1.2, vb9: 14, o3: 220 },
+        hint: "多為鱈魚等白肉魚裹粉製成，依然保有豐富的天然「碘」與維生素 B12，烤箱烘烤比油煎更清爽。",
+        presets: [
+          { label: "半片 (50g)", g: 50 },
+          { label: "1片 (100g)", g: 100 }
+        ]
+      },
+      {
+        id: "cabillaud",
+        name: "煮好的鱈魚｜Cabillaud cuit",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 14, mg: 32, fe: 0.3, zn: 0.5, vc: 0, pro: 22.8, fib: 0, vd: 44, va: 12, vk2: 0, iod: 135, vb12: 1.1, vb9: 8, o3: 240 },
+        hint: "極佳的天然「碘」與優質白肉蛋白來源！吃 50g 即可提供近 70 µg 碘（達每日需求 75%）。",
+        presets: [
+          { label: "半個手掌 (50g)", g: 50 },
+          { label: "一小片 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "saumon",
+        name: "煮好的鮭魚｜Saumon cuit",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 13, mg: 30, fe: 0.5, zn: 0.6, vc: 0, pro: 22.5, fib: 0, vd: 440, va: 45, vk2: 0, iod: 26, vb12: 3.2, vb9: 26, o3: 1850 },
+        hint: "同時富含天然維他命 D、B12 與高濃度 Omega-3 (DHA/EPA)。",
+        presets: [
+          { label: "半個手掌 (50g)", g: 50 },
+          { label: "一小片 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "truite",
+        name: "煮好的鱒魚｜Truite cuite",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 25, mg: 31, fe: 0.4, zn: 0.6, vc: 0, pro: 22.9, fib: 0, vd: 520, va: 55, vk2: 0, iod: 18, vb12: 4.5, vb9: 15, o3: 980 },
+        hint: "法國超市常見且重金屬風險極低的優質魚類，維他命 D 與 B12 含量極高。",
+        presets: [
+          { label: "半個手掌 (50g)", g: 50 },
+          { label: "一小片 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "thon",
+        name: "煮好的鮪魚｜Thon cuit",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 10, mg: 38, fe: 1.3, zn: 0.8, vc: 0, pro: 28.0, fib: 0, vd: 160, va: 25, vk2: 0, iod: 18, vb12: 2.5, vb9: 5, o3: 320 },
+        hint: "高蛋白魚類，建議 4 歲幼兒每週食用不超過 1 次（避開大型鮪魚過量攝取）。",
+        presets: [
+          { label: "半個手掌 (50g)", g: 50 },
+          { label: "80g", g: 80 }
+        ]
+      },
+      {
+        id: "maquereau",
+        name: "煮好的鯖魚｜Maquereau cuit",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 15, mg: 76, fe: 1.6, zn: 0.9, vc: 0, pro: 23.8, fib: 0, vd: 360, va: 50, vk2: 0, iod: 55, vb12: 8.7, vb9: 5, o3: 2450 },
+        hint: "小型深海魚，Omega-3、維他命 B12 與鎂含量皆非常突出，注意挑除細刺。",
+        presets: [
+          { label: "半個手掌 (50g)", g: 50 },
+          { label: "80g", g: 80 }
+        ]
+      },
+      {
+        id: "sardines",
+        name: "沙丁魚 (熟/去骨)｜Sardines",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 330, mg: 39, fe: 2.7, zn: 1.3, vc: 0, pro: 24.6, fib: 0, vd: 320, va: 32, vk2: 0, iod: 35, vb12: 8.9, vb9: 10, o3: 1480 },
+        hint: "連軟骨一起吃可同時補鈣、維他命 D、Omega-3 與 B12。",
+        presets: [
+          { label: "2尾小魚 (40g)", g: 40 },
+          { label: "70g", g: 70 }
+        ]
+      },
+      {
+        id: "clams",
+        name: "蛤蜊/淡菜 (去殼熟肉)｜Palourdes / Moules cuites",
+        cat: "魚類/海鮮",
+        unit: "g",
+        per100: { ca: 65, mg: 35, fe: 8.5, zn: 2.2, vc: 0, pro: 18.0, fib: 0, vd: 10, va: 65, vk2: 0, iod: 120, vb12: 18.0, vb9: 28, o3: 380 },
+        hint: "貝類同時是補鐵、補碘與維生素 B12 的超級食材。",
+        presets: [
+          { label: "約6-8顆 (30g)", g: 30 },
+          { label: "50g", g: 50 }
+        ]
+      },
+
+      // === 4. 肉/蛋/奶/豆 ===
+      {
+        id: "milk",
+        name: "全脂鮮奶｜Lait entier",
+        cat: "肉/蛋/奶/豆",
+        unit: "ml",
+        per100: { ca: 120, mg: 11, fe: 0.03, zn: 0.4, vc: 1, pro: 3.3, fib: 0, vd: 4, va: 42, vk2: 1, iod: 18, vb12: 0.45, vb9: 5, o3: 5 },
+        hint: "法國乳牛牧草與飼料含碘，全脂鮮奶同時是重要的補鈣與補碘飲品。",
+        presets: [
+          { label: "小杯 (150ml)", g: 150 },
+          { label: "馬克杯 (200ml)", g: 200 }
+        ]
+      },
+      {
+        id: "yogurt",
+        name: "無糖原味優格｜Yaourt nature entier",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 145, mg: 13, fe: 0.05, zn: 0.5, vc: 0.5, pro: 4.3, fib: 0, vd: 4, va: 38, vk2: 2, iod: 22, vb12: 0.5, vb9: 9, o3: 5 },
+        hint: "法國標準一罐 125g 即可提供約 180mg 鈣與 27µg 碘。",
+        presets: [
+          { label: "1小杯 (100g)", g: 100 },
+          { label: "法國標準1罐 (125g)", g: 125 }
+        ]
+      },
+      {
+        id: "comte",
+        name: "康提起司 Comté｜Fromage Comté",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 980, mg: 42, fe: 0.3, zn: 4.5, vc: 0, pro: 27.2, fib: 0, vd: 16, va: 290, vk2: 35, iod: 35, vb12: 1.8, vb9: 12, o3: 30 },
+        hint: "熟成硬質起司同時富含高吸收率鈣質、維他命 K2 與鋅。",
+        presets: [
+          { label: "1小塊 (20g)", g: 20 },
+          { label: "兒童一份 (30g)", g: 30 }
+        ]
+      },
+      {
+        id: "emmental",
+        name: "埃曼塔起司 Emmental｜Fromage Emmental",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 970, mg: 35, fe: 0.2, zn: 4.2, vc: 0, pro: 28.5, fib: 0, vd: 16, va: 275, vk2: 32, iod: 32, vb12: 2.1, vb9: 15, o3: 25 },
+        hint: "刨絲加在通心粉或蔬菜上，無痛補鈣、蛋白質與 K2。",
+        presets: [
+          { label: "1小塊 (20g)", g: 20 },
+          { label: "30g", g: 30 }
+        ]
+      },
+      {
+        id: "egg",
+        name: "全蛋 (水煮/煎蛋)｜Œuf entier cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 50, mg: 12, fe: 1.8, zn: 1.2, vc: 0, pro: 12.6, fib: 0, vd: 82, va: 160, vk2: 15, iod: 48, vb12: 1.1, vb9: 44, o3: 75 },
+        hint: "一顆蛋幾乎囊括所有成長微量營養素（碘、B12、K2、D、葉酸與優質蛋白）。",
+        presets: [
+          { label: "1顆蛋 (55g)", g: 55 },
+          { label: "2顆蛋 (110g)", g: 110 }
+        ]
+      },
+      {
+        id: "egg_yolk",
+        name: "蛋黃｜Jaune d'œuf",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 129, mg: 11, fe: 5.5, zn: 2.9, vc: 0, pro: 15.9, fib: 0, vd: 218, va: 380, vk2: 32, iod: 110, vb12: 2.0, vb9: 146, o3: 180 },
+        hint: "全蛋中最精華的營養濃縮區，含高量葉酸、碘、K2 與鐵。",
+        presets: [
+          { label: "1顆蛋黃 (18g)", g: 18 },
+          { label: "2顆蛋黃 (36g)", g: 36 }
+        ]
+      },
+      {
+        id: "beef",
+        name: "瘦牛肉 (熟)｜Bœuf maigre cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 12, mg: 24, fe: 3.1, zn: 5.8, vc: 0, pro: 28.5, fib: 0, vd: 8, va: 5, vk2: 2, iod: 4, vb12: 2.6, vb9: 8, o3: 20 },
+        hint: "補鋅與高吸收率血基質鐵的頭號主力，同時富含維生素 B12。",
+        presets: [
+          { label: "兒童一份 (40g)", g: 40 },
+          { label: "半個手掌 (50g)", g: 50 }
+        ]
+      },
+      {
+        id: "duck",
+        name: "鴨肉 (熟鴨胸/鴨腿)｜Canard cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 12, mg: 20, fe: 3.6, zn: 2.6, vc: 0, pro: 24.5, fib: 0, vd: 8, va: 22, vk2: 3, iod: 5, vb12: 0.4, vb9: 10, o3: 40 },
+        hint: "紅肌禽肉，含鐵量甚至高於牛肉。",
+        presets: [
+          { label: "40g", g: 40 },
+          { label: "半個手掌 (50g)", g: 50 }
+        ]
+      },
+      {
+        id: "pork",
+        name: "豬里肌/梅花 (熟)｜Porc cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 8, mg: 26, fe: 1.3, zn: 2.4, vc: 0, pro: 27.0, fib: 0, vd: 20, va: 2, vk2: 4, iod: 3, vb12: 0.7, vb9: 4, o3: 15 },
+        hint: "優質蛋白質與維生素 B 群來源。",
+        presets: [
+          { label: "40g", g: 40 },
+          { label: "半個手掌 (50g)", g: 50 }
+        ]
+      },
+      {
+        id: "chicken",
+        name: "雞肉 (熟雞腿/雞胸)｜Poulet cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 11, mg: 25, fe: 0.9, zn: 1.6, vc: 0, pro: 26.0, fib: 0, vd: 8, va: 15, vk2: 8, iod: 4, vb12: 0.3, vb9: 6, o3: 25 },
+        hint: "雞腿肉含有少量天然維他命 K2，軟嫩好入口。",
+        presets: [
+          { label: "40g", g: 40 },
+          { label: "半個手掌 (50g)", g: 50 }
+        ]
+      },
+      {
+        id: "cordon_bleu",
+        name: "煮熟的藍帶起司火腿雞排｜Cordon bleu cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 95, mg: 18, fe: 0.9, zn: 1.1, vc: 0, pro: 14.5, fib: 1.2, vd: 8, va: 45, vk2: 8, iod: 8, vb12: 0.5, vb9: 10, o3: 35 },
+        hint: "內餡融化起司提供額外鈣質與 K2，法國超市標準一片約 100g，幼兒吃半片（50g）搭配蔬菜很剛好。",
+        presets: [
+          { label: "半片 (50g)", g: 50 },
+          { label: "1片 (100g)", g: 100 }
+        ]
+      },
+      {
+        id: "tofu",
+        name: "傳統板豆腐｜Tofu ferme",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 160, mg: 45, fe: 2.5, zn: 1.1, vc: 0, pro: 11.5, fib: 1.2, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 22, o3: 0 },
+        hint: "鈣質與植物性蛋白質優良來源。",
+        presets: [
+          { label: "半塊小豆腐 (50g)", g: 50 },
+          { label: "80g", g: 80 }
+        ]
+      },
+      {
+        id: "dried_tofu",
+        name: "小方豆干｜Tofu séché",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 280, mg: 75, fe: 4.2, zn: 1.8, vc: 0, pro: 18.0, fib: 2.0, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 30, o3: 0 },
+        hint: "蛋白質與鈣質高度濃縮，切丁搭配甜椒炒肉絲效果極佳。",
+        presets: [
+          { label: "1片小豆干 (35g)", g: 35 },
+          { label: "2片 (70g)", g: 70 }
+        ]
+      },
+      {
+        id: "edamame",
+        name: "熟毛豆仁｜Edamame cuit",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 63, mg: 64, fe: 2.3, zn: 1.4, vc: 6, pro: 11.9, fib: 5.2, vd: 0, va: 15, vk2: 0, iod: 2, vb12: 0, vb9: 311, o3: 0 },
+        hint: "葉酸（B9）與膳食纖維極為豐富，半碗即可達成整日葉酸需求！",
+        presets: [
+          { label: "2湯匙 (40g)", g: 40 },
+          { label: "半碗 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "red_lentils",
+        name: "熟紅扁豆｜Lentilles corail cuites",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 19, mg: 36, fe: 3.3, zn: 1.3, vc: 1.5, pro: 9.0, fib: 7.9, vd: 0, va: 1, vk2: 0, iod: 1, vb12: 0, vb9: 181, o3: 0 },
+        hint: "煮 10 分鐘即化成泥，兼具高纖、高葉酸與鐵質。",
+        presets: [
+          { label: "3湯匙 (60g)", g: 60 },
+          { label: "半碗 (100g)", g: 100 }
+        ]
+      },
+      {
+        id: "green_lentils",
+        name: "煮熟的綠扁豆｜Lentilles vertes cuites",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 19, mg: 36, fe: 3.3, zn: 1.3, vc: 1.5, pro: 9.0, fib: 7.9, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 181, o3: 20 },
+        hint: "法國經典 Puy 綠扁豆富含葉酸（B9）、膳食纖維與植物鐵，餐後配一顆小橘子吸收更佳。",
+        presets: [
+          { label: "2湯匙 (35g)", g: 35 },
+          { label: "半碗 (85g)", g: 85 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "brown_lentils",
+        name: "煮熟的棕扁豆｜Lentilles brunes cuites",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 19, mg: 35, fe: 3.2, zn: 1.25, vc: 1.5, pro: 8.8, fib: 7.6, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 175, o3: 20 },
+        hint: "燉煮後口感綿密，高葉酸、高纖維且含豐富植物蛋白。",
+        presets: [
+          { label: "2湯匙 (35g)", g: 35 },
+          { label: "半碗 (85g)", g: 85 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "white_beans",
+        name: "煮熟的白腰豆｜Haricots blancs cuits",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 90, mg: 63, fe: 3.7, zn: 1.4, vc: 0, pro: 9.7, fib: 6.3, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 81, o3: 40 },
+        hint: "豆類中的高鈣與高鐵雙料王（每 100g 含 90mg 鈣、3.7mg 鐵與 63mg 鎂），壓泥拌入燉菜也很美味。",
+        presets: [
+          { label: "2湯匙 (35g)", g: 35 },
+          { label: "半碗 (85g)", g: 85 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "chickpeas",
+        name: "煮熟的鷹嘴豆 / 鸚嘴豆｜Pois chiches cuits",
+        cat: "肉/蛋/奶/豆",
+        unit: "g",
+        per100: { ca: 49, mg: 48, fe: 2.9, zn: 1.5, vc: 1.3, pro: 8.9, fib: 7.6, vd: 0, va: 1, vk2: 0, iod: 2, vb12: 0, vb9: 172, o3: 40 },
+        hint: "高葉酸、高纖與補鋅好幫手，做成鷹嘴豆泥（Houmous）抹酸種麵包孩子接受度極高。",
+        presets: [
+          { label: "2湯匙 (35g)", g: 35 },
+          { label: "半碗 (85g)", g: 85 },
+          { label: "100g", g: 100 }
+        ]
+      },
+
+      // === 5. 堅果/種子 ===
+      {
+        id: "pumpkin_seeds",
+        name: "南瓜籽仁｜Graines de courge",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 46, mg: 535, fe: 8.5, zn: 7.8, vc: 1.9, pro: 30.2, fib: 6.0, vd: 0, va: 1, vk2: 0, iod: 2, vb12: 0, vb9: 58, o3: 0 },
+        hint: "含鎂之王！每日 10g 即可補進 53.5 mg 鎂、0.78 mg 鋅與 3 g 蛋白質。",
+        presets: [
+          { label: "每日定額1湯匙 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+      {
+        id: "sunflower_seeds",
+        name: "葵花籽仁｜Graines de tournesol",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 78, mg: 325, fe: 5.2, zn: 5.0, vc: 1.4, pro: 20.8, fib: 8.6, vd: 0, va: 3, vk2: 0, iod: 2, vb12: 0, vb9: 227, o3: 0 },
+        hint: "富含鎂、葉酸與維生素 E。",
+        presets: [
+          { label: "1湯匙 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+      {
+        id: "black_sesame",
+        name: "黑芝麻 (磨粉/純醬)｜Sésame noir",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 975, mg: 350, fe: 12.0, zn: 6.2, vc: 0, pro: 19.0, fib: 11.8, vd: 0, va: 1, vk2: 0, iod: 2, vb12: 0, vb9: 97, o3: 0 },
+        hint: "磨粉或純醬吸收率佳，同時補充鈣、鎂、鐵與纖維。",
+        presets: [
+          { label: "1小茶匙 (5g)", g: 5 },
+          { label: "1湯匙 (10g)", g: 10 }
+        ]
+      },
+      {
+        id: "almond",
+        name: "杏仁｜Amandes",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 269, mg: 270, fe: 3.7, zn: 3.1, vc: 0, pro: 21.2, fib: 12.5, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 44, o3: 0 },
+        hint: "堅果中鈣與膳食纖維含量最高，給 4 歲幼兒建議切碎或用杏仁粉／杏仁醬。",
+        presets: [
+          { label: "約7-8顆 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+      {
+        id: "walnut",
+        name: "核桃｜Noix",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 98, mg: 158, fe: 2.9, zn: 3.1, vc: 1.3, pro: 15.2, fib: 6.7, vd: 0, va: 1, vk2: 0, iod: 2, vb12: 0, vb9: 98, o3: 0 },
+        hint: "富含植物性 ALA 脂肪酸、鎂與葉酸，建議剝碎拌優格或麥片。",
+        presets: [
+          { label: "約2-3顆 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+      {
+        id: "pecan",
+        name: "山胡桃 / 碧根果｜Noix de pécan",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 70, mg: 121, fe: 2.5, zn: 4.5, vc: 1.1, pro: 9.2, fib: 9.6, vd: 0, va: 3, vk2: 0, iod: 2, vb12: 0, vb9: 22, o3: 0 },
+        hint: "口感香甜酥脆、含鋅量高，建議剝小塊給幼兒食用。",
+        presets: [
+          { label: "約5-6半顆 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+      {
+        id: "cashew",
+        name: "腰果｜Noix de cajou",
+        cat: "堅果/種子",
+        unit: "g",
+        per100: { ca: 37, mg: 292, fe: 6.7, zn: 5.8, vc: 0.5, pro: 18.2, fib: 3.3, vd: 0, va: 0, vk2: 0, iod: 2, vb12: 0, vb9: 25, o3: 0 },
+        hint: "堅果中的高鋅與高鎂代表，口感較軟適合幼兒。",
+        presets: [
+          { label: "約6-7顆 (10g)", g: 10 },
+          { label: "15g", g: 15 }
+        ]
+      },
+
+      // === 6. 蔬菜/海藻 ===
+      {
+        id: "geant_vert_corn",
+        name: "Géant Vert 甜玉米粒 (無加糖/瀝乾)｜Maïs doux Géant Vert égoutté",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 3, mg: 22, fe: 0.5, zn: 0.5, vc: 5, pro: 2.9, fib: 3.8, vd: 0, va: 10, vk2: 0, iod: 1, vb12: 0, vb9: 35, o3: 0 },
+        hint: "法國 100% 農作無加糖甜玉米粒，膳食纖維、葉酸與鎂含量穩定，孩子接受度極高。",
+        presets: [
+          { label: "2湯匙 (40g)", g: 40 },
+          { label: "半碗 (80g)", g: 80 },
+          { label: "1小罐瀝乾 (140g)", g: 140 }
+        ]
+      },
+      {
+        id: "pak_choi",
+        name: "清炒青江菜/油菜｜Pak choï / Bok choy cuit",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 105, mg: 18, fe: 1.1, zn: 0.2, vc: 32, pro: 1.6, fib: 1.8, vd: 0, va: 220, vk2: 0, iod: 2, vb12: 0, vb9: 45, o3: 0 },
+        hint: "低草酸高吸收率補鈣蔬菜，並含有豐富的 β-胡蘿蔔素與維他命 C。",
+        presets: [
+          { label: "1/4碗 (45g)", g: 45 },
+          { label: "半個一般飯碗 (85g)", g: 85 }
+        ]
+      },
+      {
+        id: "broccoli",
+        name: "清蒸/快炒綠花椰菜｜Brocoli cuit",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 40, mg: 21, fe: 0.7, zn: 0.4, vc: 65, pro: 2.8, fib: 3.3, vd: 0, va: 75, vk2: 0, iod: 2, vb12: 0, vb9: 108, o3: 0 },
+        hint: "葉酸（B9）、維他命 C 與膳食纖維皆非常豐富。",
+        presets: [
+          { label: "2-3朵 (40g)", g: 40 },
+          { label: "半碗4-5朵 (75g)", g: 75 }
+        ]
+      },
+      {
+        id: "bell_pepper",
+        name: "紅甜椒/黃甜椒｜Poivron rouge / jaune",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 7, mg: 12, fe: 0.4, zn: 0.2, vc: 145, pro: 1.0, fib: 2.1, vd: 0, va: 155, vk2: 0, iod: 1, vb12: 0, vb9: 46, o3: 0 },
+        hint: "維他命 C 冠軍蔬菜，與牛肉或豆干同炒可大幅提升鐵質吸收。",
+        presets: [
+          { label: "幾條/配菜 (30g)", g: 30 },
+          { label: "半顆 (60g)", g: 60 }
+        ]
+      },
+      {
+        id: "spinach",
+        name: "水煮菠菜 (濾水去草酸)｜Épinards cuits égouttés",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 7, mg: 87, fe: 3.2, zn: 0.8, vc: 10, pro: 3.0, fib: 2.4, vd: 0, va: 520, vk2: 0, iod: 3, vb12: 0, vb9: 146, o3: 0 },
+        hint: "鈣已按約 5% 有效吸收率折算，但鎂、鐵、葉酸與 β-胡蘿蔔素極高！",
+        presets: [
+          { label: "1/4碗 (50g)", g: 50 },
+          { label: "半個一般飯碗 (95g)", g: 95 }
+        ]
+      },
+      {
+        id: "seaweed",
+        name: "乾紫菜/海帶芽｜Algues nori / wakamé séchées",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 280, mg: 300, fe: 18.0, zn: 3.5, vc: 15, pro: 30.0, fib: 35.0, vd: 0, va: 260, vk2: 0, iod: 2500, vb12: 5.0, vb9: 140, o3: 0 },
+        hint: "煮蛋花湯放一小撮（2g）即可補進約 50 µg 天然碘（超過每日一半需求）。",
+        presets: [
+          { label: "煮湯一小撮 (2g)", g: 2 },
+          { label: "5g", g: 5 }
+        ]
+      },
+      {
+        id: "haricots_verts",
+        name: "煮熟的四季豆｜Haricots verts cuits",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 44, mg: 18, fe: 0.7, zn: 0.25, vc: 9.7, pro: 1.9, fib: 3.2, vd: 0, va: 35, vk2: 0, iod: 2, vb12: 0, vb9: 33, o3: 20 },
+        hint: "法國家常經典配菜，低草酸、高膳食纖維，切小段用少量奶油拌炒很受孩子歡迎。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (75g)", g: 75 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "petits_pois",
+        name: "煮熟的青豆仁｜Petits pois cuits",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 27, mg: 39, fe: 1.5, zn: 1.2, vc: 14.2, pro: 5.4, fib: 5.5, vd: 0, va: 40, vk2: 0, iod: 2, vb12: 0, vb9: 63, o3: 25 },
+        hint: "在法國常歸為配菜，其實蛋白質、膳食纖維、鎂、鋅與葉酸含量都遠高於一般葉菜！",
+        presets: [
+          { label: "2湯匙 (30g)", g: 30 },
+          { label: "半碗 (80g)", g: 80 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "carrots_cooked",
+        name: "煮熟的紅蘿蔔｜Carottes cuites",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 30, mg: 10, fe: 0.34, zn: 0.2, vc: 3.6, pro: 0.8, fib: 3.0, vd: 0, va: 852, vk2: 0, iod: 2, vb12: 0, vb9: 14, o3: 5 },
+        hint: "煮熟後 β-胡蘿蔔素（植物性維他命 A 前驅物，安全無過量風險）吸收率更高，自帶自然甜味。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (75g)", g: 75 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "champignon_paris",
+        name: "煮熟的巴黎蘑菇｜Champignons de Paris cuits",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 6, mg: 12, fe: 0.6, zn: 0.8, vc: 2.0, pro: 2.5, fib: 2.2, vd: 12, va: 0, vk2: 0, iod: 3, vb12: 0.04, folate: 18, vb9: 18, o3: 5 },
+        hint: "蔬菜界少數含天然維他命 D、鋅與鮮味氨基酸的食材，切薄片拌炒雞肉或義大利麵很香。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (75g)", g: 75 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "shiitake_cooked",
+        name: "煮熟的香菇｜Shiitakes cuits",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 3, mg: 14, fe: 0.44, zn: 1.3, vc: 0.3, pro: 1.6, fib: 2.1, vd: 28, va: 0, vk2: 0, iod: 3, vb12: 0, vb9: 21, o3: 5 },
+        hint: "含維他命 D2 與較高鋅含量（每 100g 含 1.3mg 鋅），煮雞湯或炒青江菜非常提鮮。",
+        presets: [
+          { label: "2朵 (30g)", g: 30 },
+          { label: "半碗 (75g)", g: 75 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "napa_cabbage",
+        name: "煮熟的大白菜｜Chou chinois pé-tsaï cuit",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 77, mg: 11, fe: 0.3, zn: 0.17, vc: 18, pro: 1.1, fib: 1.2, vd: 0, va: 15, vk2: 0, iod: 1, vb12: 0, vb9: 45, o3: 20 },
+        hint: "低草酸、高吸收率補鈣蔬菜，燉煮後軟嫩清甜，最適合牙口還在發育的幼兒。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (80g)", g: 80 },
+          { label: "100g", g: 100 }
+        ]
+      },
+      {
+        id: "cabbage_cooked",
+        name: "煮熟的高麗菜｜Chou blanc / vert cuit",
+        cat: "蔬菜/海藻",
+        unit: "g",
+        per100: { ca: 48, mg: 15, fe: 0.2, zn: 0.2, vc: 24, pro: 1.3, fib: 2.3, vd: 0, va: 4, vk2: 0, iod: 2, vb12: 0, vb9: 30, o3: 25 },
+        hint: "十字花科低草酸蔬菜，清炒或煮湯連湯一起喝可同時保留維他命 C 與葉酸。",
+        presets: [
+          { label: "3湯匙 (45g)", g: 45 },
+          { label: "半碗 (80g)", g: 80 },
+          { label: "100g", g: 100 }
+        ]
+      },
+
+      // === 7. 水果 ===
+      {
+        id: "clementine",
+        name: "克萊門氏小橘｜Clémentine",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 30, mg: 10, fe: 0.1, zn: 0.1, vc: 45, pro: 0.8, fib: 1.7, vd: 0, va: 15, vk2: 0, iod: 1, vb12: 0, vb9: 24, o3: 0 },
+        hint: "無籽好剝皮，飯後吃 1–2 顆可有效助攻正餐鐵質吸收。",
+        presets: [
+          { label: "1小顆 (55g)", g: 55 },
+          { label: "2小顆 (110g)", g: 110 }
+        ]
+      },
+      {
+        id: "kiwi_gold",
+        name: "黃金奇異果｜Kiwi jaune",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 17, mg: 12, fe: 0.2, zn: 0.1, vc: 152, pro: 1.0, fib: 1.4, vd: 0, va: 4, vk2: 0, iod: 1, vb12: 0, vb9: 31, o3: 0 },
+        hint: "半顆即可滿足整日維他命 C 需求。",
+        presets: [
+          { label: "半顆 (40g)", g: 40 },
+          { label: "1顆 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "kiwi_green",
+        name: "綠奇異果｜Kiwi vert",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 34, mg: 17, fe: 0.3, zn: 0.1, vc: 85, pro: 1.1, fib: 3.0, vd: 0, va: 4, vk2: 0, iod: 1, vb12: 0, vb9: 25, o3: 0 },
+        hint: "膳食纖維高於黃金奇異果，助排便又補維他命 C。",
+        presets: [
+          { label: "半顆 (40g)", g: 40 },
+          { label: "1顆 (80g)", g: 80 }
+        ]
+      },
+      {
+        id: "strawberry",
+        name: "草莓｜Fraises",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 16, mg: 13, fe: 0.4, zn: 0.1, vc: 60, pro: 0.7, fib: 2.0, vd: 0, va: 1, vk2: 0, iod: 1, vb12: 0, vb9: 24, o3: 0 },
+        hint: "幼兒接受度最高的高維他命 C 莓果。",
+        presets: [
+          { label: "3-4顆 (50g)", g: 50 },
+          { label: "5-6顆 (85g)", g: 85 }
+        ]
+      },
+      {
+        id: "blueberry",
+        name: "藍莓｜Myrtilles",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 6, mg: 6, fe: 0.3, zn: 0.2, vc: 10, pro: 0.7, fib: 2.4, vd: 0, va: 3, vk2: 0, iod: 1, vb12: 0, vb9: 6, o3: 0 },
+        hint: "富含花青素與膳食纖維，免切直接當手指水果。",
+        presets: [
+          { label: "一小把 (40g)", g: 40 },
+          { label: "半碗 (70g)", g: 70 }
+        ]
+      },
+      {
+        id: "raspberry",
+        name: "覆盆莓｜Framboises",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 25, mg: 22, fe: 0.7, zn: 0.4, vc: 26, pro: 1.2, fib: 6.5, vd: 0, va: 2, vk2: 0, iod: 1, vb12: 0, vb9: 21, o3: 0 },
+        hint: "莓果界膳食纖維冠軍（每 100g 含 6.5g 纖維），同時有不錯的維他命 C 與鎂。",
+        presets: [
+          { label: "一小把 (40g)", g: 40 },
+          { label: "半碗 (70g)", g: 70 }
+        ]
+      },
+      {
+        id: "orange",
+        name: "甜橙/柳橙｜Orange",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 40, mg: 10, fe: 0.1, zn: 0.1, vc: 53, pro: 0.9, fib: 2.4, vd: 0, va: 11, vk2: 0, iod: 1, vb12: 0, vb9: 30, o3: 0 },
+        hint: "直接吃果肉瓣能保留完整膳食纖維與葉酸。",
+        presets: [
+          { label: "半顆 (65g)", g: 65 },
+          { label: "1顆 (130g)", g: 130 }
+        ]
+      },
+      {
+        id: "apple",
+        name: "蘋果｜Pomme",
+        cat: "水果",
+        unit: "g",
+        per100: { ca: 6, mg: 5, fe: 0.1, zn: 0.04, vc: 5, pro: 0.3, fib: 2.4, vd: 0, va: 3, vk2: 0, iod: 1, vb12: 0, vb9: 3, o3: 0 },
+        hint: "富含水溶性果膠助排便，建議搭配小橘子或奇異果補足維他命 C。",
+        presets: [
+          { label: "半顆 (60g)", g: 60 },
+          { label: "1小顆 (120g)", g: 120 }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 3. 應用程式狀態與儲存鍵（完全保留既有鍵名兼容）
+    // ==========================================
+    const STORAGE_KEYS = {
+      LOGS: "maxence_nutrition_v2_logs",
+      FOODS: "maxence_nutrition_v2_foods",
+      SETTINGS: "maxence_nutrition_v2_settings",
+      SYNC: "maxence_nutrition_v2_sync",
+      // 兼容前版備用鍵
+      LEGACY_LOGS: "maxence_growth_logs_v3",
+      LEGACY_SETTINGS: "maxence_growth_settings_v3",
+      LEGACY_CUSTOM: "maxence_growth_custom_v3",
+      LEGACY_SYNC_URL: "maxence_growth_sync_url_v3",
+      LEGACY_SYNC_PIN: "maxence_growth_sync_pin_v3"
+    };
+
+    let appState = {
+      date: getTodayString(),
+      standard: "TW",
+      targets: { ...STANDARDS.TW },
+      logs: {},
+      customFoods: [],
+      updatedAt: 0,
+      syncUrl: "",
+      syncPin: "",
+      syncStatus: "local", // 'local' | 'syncing' | 'synced' | 'error'
+      lastSyncTimeStr: "",
+      activeMeal: "早餐",
+      activeCategory: "全部",
+      selectedFoodId: "milk",
+      selectedGrams: 150,
+      selectedPresetLabel: "小杯 (150ml)",
+      clearConfirmPending: false
+    };
+
+    let pushDebounceTimer = null;
+
+    function getTodayString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function addDays(dateStr, delta) {
+      const p = dateStr.split("-").map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2] + delta);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatTimeHHMM(dateObj) {
+      return `${String(dateObj.getHours()).padStart(2, "0")}:${String(dateObj.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function normalizePer100(raw) {
+      const obj = raw || {};
+      return {
+        ca: Number(obj.ca) || 0,
+        mg: Number(obj.mg) || 0,
+        fe: Number(obj.fe) || 0,
+        zn: Number(obj.zn) || 0,
+        vc: Number(obj.vc != null ? obj.vc : obj.vitc) || 0,
+        pro: Number(obj.pro) || 0,
+        fib: Number(obj.fib) || 0,
+        vd: Number(obj.vd) || 0,
+        va: Number(obj.va) || 0,
+        vk2: Number(obj.vk2) || 0,
+        iod: Number(obj.iod) || 0,
+        vb12: Number(obj.vb12) || 0,
+        vb9: Number(obj.vb9) || 0,
+        o3: Number(obj.o3) || 0
+      };
+    }
+
+    function getAllFoods() {
+      const normalizedCustom = (appState.customFoods || []).map((f) => ({
+        ...f,
+        unit: f.unit || "g",
+        per100: normalizePer100(f.per100)
+      }));
+      return PRESET_FOODS.concat(normalizedCustom);
+    }
+
+    function findFoodByEntry(entry) {
+      // 優先從內建最新資料庫以 foodId 查詢，確保舊紀錄自動帶出新增的 9 項營養素
+      const builtIn = PRESET_FOODS.find((item) => item.id === entry.foodId);
+      if (builtIn) return builtIn;
+
+      const custom = (appState.customFoods || []).find((item) => item.id === entry.foodId);
+      if (custom) {
+        return {
+          ...custom,
+          unit: custom.unit || "g",
+          per100: normalizePer100(custom.per100)
+        };
+      }
+
+      // 若為已刪除的自訂食材且有快照，則退回快照
+      if (entry.snapshot) {
+        return {
+          id: entry.foodId,
+          name: entry.snapshot.name || "自訂食材",
+          unit: entry.snapshot.unit || "g",
+          per100: normalizePer100(entry.snapshot.per100)
+        };
+      }
+      return PRESET_FOODS[0];
+    }
+
+    function findFoodById(id) {
+      return getAllFoods().find((item) => item.id === id) || PRESET_FOODS[0];
+    }
+
+    function ensureDateLog(dateStr) {
+      if (!appState.logs[dateStr]) {
+        appState.logs[dateStr] = {
+          "早餐": [],
+          "午餐": [],
+          "晚餐": [],
+          "點心時間": []
+        };
+      }
+      return appState.logs[dateStr];
+    }
+
+    function countTotalRecords(logsObj) {
+      if (!logsObj || typeof logsObj !== "object") return 0;
+      let total = 0;
+      Object.values(logsObj).forEach((day) => {
+        if (day && typeof day === "object") {
+          Object.values(day).forEach((arr) => {
+            if (Array.isArray(arr)) total += arr.length;
+          });
+        }
+      });
+      return total;
+    }
+
+    function computeMacros(food, amount) {
+      const ratio = (Number(amount) || 0) / 100;
+      const p = normalizePer100(food.per100);
+      const res = {};
+      NUTRIENTS.forEach((n) => {
+        const raw = p[n.key] * ratio;
+        res[n.key] = n.decimals === 0 ? Math.round(raw) : +raw.toFixed(n.decimals);
+      });
+      return res;
+    }
+
+    function sumMealMacros(entries) {
+      const rawSum = {};
+      NUTRIENTS.forEach((n) => (rawSum[n.key] = 0));
+
+      entries.forEach((entry) => {
+        const food = findFoodByEntry(entry);
+        const ratio = (Number(entry.grams) || 0) / 100;
+        const p = normalizePer100(food.per100);
+        NUTRIENTS.forEach((n) => {
+          rawSum[n.key] += p[n.key] * ratio;
+        });
+      });
+
+      const formatted = {};
+      NUTRIENTS.forEach((n) => {
+        formatted[n.key] =
+          n.decimals === 0 ? Math.round(rawSum[n.key]) : +rawSum[n.key].toFixed(n.decimals);
+      });
+      return formatted;
+    }
+
+    function loadPersistedData() {
+      // 1. 檢查一鍵同步網址參數 (?sync=...&pin=... 或 ?syncUrl=...&pin=...)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramUrl = urlParams.get("sync") || urlParams.get("syncUrl");
+        const paramPin = urlParams.get("pin");
+        if (paramUrl) {
+          const syncObj = { url: paramUrl.trim(), pin: (paramPin || "").trim() };
+          safeSetItem(STORAGE_KEYS.SYNC, JSON.stringify(syncObj));
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+          toast("🔗 已自動套用家庭雲端同步連結！");
+        }
+      } catch (e) {}
+
+      // 2. 讀取雲端設定
+      const rawSync = safeGetItem(STORAGE_KEYS.SYNC);
+      if (rawSync) {
+        try {
+          const parsedSync = JSON.parse(rawSync);
+          appState.syncUrl = (parsedSync.url || "").trim();
+          appState.syncPin = (parsedSync.pin || "").trim();
+        } catch (e) {}
+      }
+      if (!appState.syncUrl) {
+        appState.syncUrl = (safeGetItem(STORAGE_KEYS.LEGACY_SYNC_URL) || "").trim();
+        appState.syncPin = (safeGetItem(STORAGE_KEYS.LEGACY_SYNC_PIN) || "").trim();
+      }
+
+      // 3. 讀取飲食紀錄
+      const rawLogs = safeGetItem(STORAGE_KEYS.LOGS) || safeGetItem(STORAGE_KEYS.LEGACY_LOGS);
+      if (rawLogs) {
+        try {
+          appState.logs = JSON.parse(rawLogs) || {};
+        } catch (e) {
+          appState.logs = {};
+        }
+      }
+
+      // 4. 讀取目標設定（自動補齊新增的 9 項營養素預設值）
+      const rawSettings = safeGetItem(STORAGE_KEYS.SETTINGS) || safeGetItem(STORAGE_KEYS.LEGACY_SETTINGS);
+      if (rawSettings) {
+        try {
+          const parsed = JSON.parse(rawSettings);
+          if (parsed) {
+            appState.standard = parsed.standard || "TW";
+            const baseStd = STANDARDS[appState.standard] || STANDARDS.TW;
+            const savedTargets = parsed.targets || {};
+            // 兼容舊版 vitc 鍵名
+            if (savedTargets.vitc != null && savedTargets.vc == null) {
+              savedTargets.vc = savedTargets.vitc;
+            }
+            appState.targets = { ...baseStd, ...savedTargets };
+            appState.updatedAt = Number(parsed.updatedAt) || 0;
+          }
+        } catch (e) {}
+      }
+
+      // 5. 讀取自訂食材
+      const rawFoods = safeGetItem(STORAGE_KEYS.FOODS) || safeGetItem(STORAGE_KEYS.LEGACY_CUSTOM);
+      if (rawFoods) {
+        try {
+          appState.customFoods = JSON.parse(rawFoods) || [];
+        } catch (e) {
+          appState.customFoods = [];
+        }
+      }
+    }
+
+    function saveAllLocalState(markModified) {
+      if (markModified) {
+        appState.updatedAt = Date.now();
+      }
+      safeSetItem(STORAGE_KEYS.LOGS, JSON.stringify(appState.logs));
+      safeSetItem(STORAGE_KEYS.FOODS, JSON.stringify(appState.customFoods));
+      safeSetItem(
+        STORAGE_KEYS.SETTINGS,
+        JSON.stringify({
+          standard: appState.standard,
+          targets: appState.targets,
+          updatedAt: appState.updatedAt
+        })
+      );
+
+      if (markModified && appState.syncUrl) {
+        scheduleCloudPush();
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2700);
+    }
+
+    // ==========================================
+    // 4. Google Apps Script 雲端同步引擎
+    // ==========================================
+    function renderSyncBadge() {
+      const pill = document.getElementById("sync-status-pill");
+      const syncNowBtn = document.getElementById("btn-sync-now");
+
+      if (!appState.syncUrl) {
+        pill.className = "sync-pill";
+        pill.textContent = "⚪ 本機模式 (未連結雲端)";
+        syncNowBtn.style.display = "none";
+        return;
+      }
+
+      syncNowBtn.style.display = "inline-flex";
+
+      if (appState.syncStatus === "syncing") {
+        pill.className = "sync-pill syncing";
+        pill.textContent = "🟡 同步中...";
+      } else if (appState.syncStatus === "synced") {
+        pill.className = "sync-pill synced";
+        const t = appState.lastSyncTimeStr || formatTimeHHMM(new Date());
+        pill.textContent = `🟢 雲端已同步 (${t})`;
+      } else if (appState.syncStatus === "error") {
+        pill.className = "sync-pill error";
+        pill.textContent = "🔴 同步失敗";
+      } else {
+        pill.className = "sync-pill";
+        pill.textContent = "⚪ 已設定雲端 (待同步)";
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!appState.syncUrl) return;
+      appState.syncStatus = "syncing";
+      renderSyncBadge();
+      clearTimeout(pushDebounceTimer);
+      pushDebounceTimer = setTimeout(() => {
+        pushToCloud(true);
+      }, 800);
+    }
+
+    async function pullFromCloud(options = { silent: false, forceOverwriteLocal: false }) {
+      if (!appState.syncUrl) return;
+      appState.syncStatus = "syncing";
+      renderSyncBadge();
+
+      try {
+        const sep = appState.syncUrl.includes("?") ? "&" : "?";
+        const fetchUrl = `${appState.syncUrl}${sep}pin=${encodeURIComponent(appState.syncPin)}&t=${Date.now()}`;
+        const res = await fetch(fetchUrl, { method: "GET" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const json = await res.json();
+        if (json.status === "error") {
+          throw new Error(json.message || "雲端驗證失敗（請檢查 PIN）");
+        }
+
+        if (json.status === "empty" || !json.data) {
+          if (countTotalRecords(appState.logs) > 0 || appState.customFoods.length > 0) {
+            await pushToCloud(options.silent);
+          } else {
+            appState.syncStatus = "synced";
+            appState.lastSyncTimeStr = formatTimeHHMM(new Date());
+            renderSyncBadge();
+            if (!options.silent) toast("☁️ 已連線至雲端（目前雲端尚無資料）");
+          }
+          return;
+        }
+
+        const cloudData = json.data;
+        const cloudUpdatedAt = Number(cloudData.updatedAt) || 0;
+        const localRecordsCount = countTotalRecords(appState.logs);
+
+        if (
+          options.forceOverwriteLocal ||
+          localRecordsCount === 0 ||
+          cloudUpdatedAt >= appState.updatedAt
+        ) {
+          if (cloudData.records && typeof cloudData.records === "object") {
+            appState.logs = cloudData.records;
+          }
+          if (Array.isArray(cloudData.customFoods)) {
+            appState.customFoods = cloudData.customFoods;
+          }
+          if (cloudData.targets && typeof cloudData.targets === "object") {
+            const stdKey = cloudData.standard || appState.standard || "TW";
+            const baseStd = STANDARDS[stdKey] || STANDARDS.TW;
+            const incomingT = { ...cloudData.targets };
+            if (incomingT.vitc != null && incomingT.vc == null) {
+              incomingT.vc = incomingT.vitc;
+            }
+            appState.targets = { ...baseStd, ...incomingT };
+          }
+          if (cloudData.standard) {
+            appState.standard = cloudData.standard;
+          }
+          appState.updatedAt = cloudUpdatedAt || Date.now();
+          saveAllLocalState(false);
+          renderApp();
+          appState.syncStatus = "synced";
+          appState.lastSyncTimeStr = formatTimeHHMM(new Date());
+          renderSyncBadge();
+          if (!options.silent) toast("⬇️ 已從 Google 試算表載入最新紀錄");
+        } else {
+          await pushToCloud(options.silent);
+        }
+      } catch (err) {
+        console.error("Cloud pull error:", err);
+        appState.syncStatus = "error";
+        renderSyncBadge();
+        if (!options.silent) {
+          toast(`🔴 雲端讀取失敗：${err.message || "請確認網址與部署權限"}`);
+        }
+      }
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!appState.syncUrl) return;
+      appState.syncStatus = "syncing";
+      renderSyncBadge();
+
+      try {
+        const payload = {
+          pin: appState.syncPin,
+          data: {
+            records: appState.logs,
+            customFoods: appState.customFoods,
+            targets: appState.targets,
+            standard: appState.standard,
+            updatedAt: appState.updatedAt || Date.now()
+          }
+        };
+
+        const res = await fetch(appState.syncUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status === "error") {
+          throw new Error(json.message || "寫入雲端失敗");
+        }
+
+        if (json.updatedAt) {
+          appState.updatedAt = Number(json.updatedAt);
+          saveAllLocalState(false);
+        }
+
+        appState.syncStatus = "synced";
+        appState.lastSyncTimeStr = formatTimeHHMM(new Date());
+        renderSyncBadge();
+        if (!silent) toast("⬆️ 已成功同步上傳至 Google 試算表");
+      } catch (err) {
+        console.error("Cloud push error:", err);
+        appState.syncStatus = "error";
+        renderSyncBadge();
+        if (!silent) {
+          toast(`🔴 雲端上傳失敗：${err.message || "請檢查網路或網址"}`);
+        }
+      }
+    }
+
+    function manualSyncNow() {
+      if (!appState.syncUrl) {
+        openSyncModal();
+        return;
+      }
+      pullFromCloud({ silent: false, forceOverwriteLocal: false });
+    }
+
+    function openSyncModal() {
+      document.getElementById("sync-url-input").value = appState.syncUrl || "";
+      document.getElementById("sync-pin-input").value = appState.syncPin || "";
+      document.getElementById("sync-modal").classList.add("open");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("sync-modal").classList.remove("open");
+    }
+
+    function readSyncInputs() {
+      const url = document.getElementById("sync-url-input").value.trim();
+      const pin = document.getElementById("sync-pin-input").value.trim();
+      if (!url || !url.startsWith("http")) {
+        toast("請輸入正確的 Google Apps Script 網址 (https://script.google.com/...)");
+        return null;
+      }
+      appState.syncUrl = url;
+      appState.syncPin = pin;
+      safeSetItem(STORAGE_KEYS.SYNC, JSON.stringify({ url, pin }));
+      return { url, pin };
+    }
+
+    function saveAndPullFromCloud() {
+      if (!readSyncInputs()) return;
+      closeSyncModal();
+      pullFromCloud({ silent: false, forceOverwriteLocal: true });
+    }
+
+    function saveAndPushToCloud() {
+      if (!readSyncInputs()) return;
+      appState.updatedAt = Date.now();
+      saveAllLocalState(false);
+      closeSyncModal();
+      pushToCloud(false);
+    }
+
+    function copyOneClickSyncLink() {
+      const creds = readSyncInputs();
+      if (!creds) return;
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?sync=${encodeURIComponent(creds.url)}&pin=${encodeURIComponent(creds.pin)}`;
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = shareUrl;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        toast("🔗 已複製一鍵同步連結！傳給先生或另一支手機點開即可同步");
+      } catch (e) {
+        toast("複製失敗，請手動複製網址");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function disconnectCloudSync() {
+      appState.syncUrl = "";
+      appState.syncPin = "";
+      appState.syncStatus = "local";
+      safeRemoveItem(STORAGE_KEYS.SYNC);
+      safeRemoveItem(STORAGE_KEYS.LEGACY_SYNC_URL);
+      safeRemoveItem(STORAGE_KEYS.LEGACY_SYNC_PIN);
+      document.getElementById("sync-url-input").value = "";
+      document.getElementById("sync-pin-input").value = "";
+      renderSyncBadge();
+      closeSyncModal();
+      toast("🔌 已斷開雲端連結，切換回本機儲存模式");
+    }
+
+    // ==========================================
+    // 5. 標準與 14 項目標設定彈窗
+    // ==========================================
+    function setStandard(stdKey) {
+      appState.standard = stdKey;
+      appState.targets = { ...STANDARDS[stdKey] };
+      saveAllLocalState(true);
+      renderApp();
+      toast(stdKey === "TW" ? "已切換為台灣衛福部 4–6 歲建議量 (14項)" : "已切換為歐盟 EFSA 4–6 歲建議量 (14項)");
+    }
+
+    function openTargetsModal() {
+      const grid = document.getElementById("targets-form-grid");
+      grid.innerHTML = NUTRIENTS.map((n) => {
+        const val = appState.targets[n.key];
+        const step = n.decimals === 0 ? "1" : n.decimals === 1 ? "0.1" : "0.01";
+        return `
+          <div class="field-group">
+            <label>${n.icon} ${n.label} ${n.fr} (${n.unit})</label>
+            <input type="number" id="target-input-${n.key}" value="${val}" min="0.01" step="${step}" />
+          </div>
+        `;
+      }).join("");
+      document.getElementById("targets-modal").classList.add("open");
+    }
+
+    function closeTargetsModal() {
+      document.getElementById("targets-modal").classList.remove("open");
+    }
+
+    function saveEditedTargets() {
+      const nextTargets = {};
+      NUTRIENTS.forEach((n) => {
+        const el = document.getElementById(`target-input-${n.key}`);
+        const num = Number(el && el.value);
+        nextTargets[n.key] = num > 0 ? num : STANDARDS.TW[n.key];
+      });
+      appState.targets = nextTargets;
+      appState.standard = "CUSTOM";
+      saveAllLocalState(true);
+      closeTargetsModal();
+      renderApp();
+      toast("✅ 已更新全部 14 項自訂營養目標");
+    }
+
+    // ==========================================
+    // 6. 日期、快捷工具與匯出備份操作
+    // ==========================================
+    function shiftDate(delta) {
+      appState.date = addDays(appState.date, delta);
+      resetClearButton();
+      renderApp();
+    }
+
+    function onDateChange(val) {
+      if (!val) return;
+      appState.date = val;
+      resetClearButton();
+      renderApp();
+    }
+
+    function jumpToToday() {
+      appState.date = getTodayString();
+      resetClearButton();
+      renderApp();
+    }
+
+    function copyYesterdayMeals() {
+      const yesterday = addDays(appState.date, -1);
+      const yLog = appState.logs[yesterday];
+      if (!yLog) {
+        toast("昨日尚無飲食紀錄可帶入");
+        return;
+      }
+      const count = Object.values(yLog).reduce((sum, arr) => sum + arr.length, 0);
+      if (count === 0) {
+        toast("昨日尚無飲食紀錄可帶入");
+        return;
+      }
+      const todayLog = ensureDateLog(appState.date);
+      MEALS.forEach((meal) => {
+        const copies = (yLog[meal.id] || []).map((item, idx) => ({
+          ...item,
+          uid: "item_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6)
+        }));
+        todayLog[meal.id] = todayLog[meal.id].concat(copies);
+      });
+      saveAllLocalState(true);
+      renderApp();
+      toast(`🔄 已帶入昨日共 ${count} 項飲食紀錄`);
+    }
+
+    function resetClearButton() {
+      appState.clearConfirmPending = false;
+      const btn = document.getElementById("btn-clear-day");
+      if (btn) btn.textContent = "🗑️ 清空今日";
+    }
+
+    function handleClearDayClick() {
+      const dayLog = ensureDateLog(appState.date);
+      const count = Object.values(dayLog).reduce((sum, arr) => sum + arr.length, 0);
+      if (count === 0) {
+        toast("今日目前沒有紀錄");
+        return;
+      }
+      const btn = document.getElementById("btn-clear-day");
+      if (!appState.clearConfirmPending) {
+        appState.clearConfirmPending = true;
+        btn.textContent = "⚠️ 再按一次確認清空";
+        clearTimeout(window._clearTimer);
+        window._clearTimer = setTimeout(resetClearButton, 3500);
+      } else {
+        appState.logs[appState.date] = {
+          "早餐": [],
+          "午餐": [],
+          "晚餐": [],
+          "點心時間": []
+        };
+        saveAllLocalState(true);
+        resetClearButton();
+        renderApp();
+        toast("🗑️ 已清空當日飲食紀錄");
+      }
+    }
+
+    function copyDailyReport() {
+      const dayLog = ensureDateLog(appState.date);
+      const allEntries = Object.values(dayLog).flat();
+      const totals = sumMealMacros(allEntries);
+
+      const lines = [
+        `🥐 可頌🥐每日長高營養追蹤器 (4歲) (${appState.date})`,
+        `Suivi nutritionnel quotidien pour la croissance de Maxence (4 ans)`,
+        `────────────────────`
+      ];
+
+      NUTRIENTS.forEach((n) => {
+        const val = totals[n.key];
+        const target = appState.targets[n.key];
+        const pct = Math.round((val / target) * 100);
+        const diff = n.decimals === 0 ? Math.round(target - val) : +(target - val).toFixed(n.decimals);
+        const mark = val >= target ? "✅" : `還差 ${diff} ${n.unit}`;
+        lines.push(`${n.icon} ${n.label} ${n.fr}：${val} / ${target} ${n.unit} (${pct}%) ${mark}`);
+      });
+
+      lines.push(`────────────────────`);
+      MEALS.forEach((m) => {
+        const list = dayLog[m.id] || [];
+        if (list.length > 0) {
+          const summary = list
+            .map((entry) => {
+              const f = findFoodByEntry(entry);
+              return `${f.name.split("｜")[0]} [${entry.portionLabel}]`;
+            })
+            .join("、");
+          lines.push(`${m.icon} ${m.id}｜${m.fr}：${summary}`);
+        }
+      });
+
+      const text = lines.join("\n");
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        toast("📋 已複製今日 14 項營養統計報告");
+      } catch (e) {
+        toast("複製失敗，請手動選取");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function exportBackupJSON() {
+      const backupObj = {
+        app: "Maxence Growth Nutrition Tracker",
+        version: "3.0-14nutrients",
+        exportedAt: new Date().toISOString(),
+        updatedAt: appState.updatedAt || Date.now(),
+        standard: appState.standard,
+        targets: appState.targets,
+        customFoods: appState.customFoods,
+        records: appState.logs
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `maxence-nutrition-backup-${getTodayString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("💾 已匯出 JSON 備份檔案");
+    }
+
+    function triggerImportJSON() {
+      document.getElementById("json-file-input").click();
+    }
+
+    function handleImportJSONFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incomingRecords = parsed.records || parsed.logs;
+          if (!incomingRecords || typeof incomingRecords !== "object") {
+            throw new Error("格式不符");
+          }
+          Object.keys(incomingRecords).forEach((dateKey) => {
+            if (!appState.logs[dateKey]) {
+              appState.logs[dateKey] = incomingRecords[dateKey];
+            } else {
+              MEALS.forEach((m) => {
+                const existing = appState.logs[dateKey][m.id] || [];
+                const incoming = (incomingRecords[dateKey] && incomingRecords[dateKey][m.id]) || [];
+                const existingUids = new Set(existing.map((x) => x.uid));
+                incoming.forEach((item) => {
+                  if (!existingUids.has(item.uid)) {
+                    existing.push(item);
+                  }
+                });
+                appState.logs[dateKey][m.id] = existing;
+              });
+            }
+          });
+
+          if (Array.isArray(parsed.customFoods)) {
+            const existingIds = new Set(appState.customFoods.map((f) => f.id));
+            parsed.customFoods.forEach((f) => {
+              if (!existingIds.has(f.id)) appState.customFoods.push(f);
+            });
+          }
+
+          saveAllLocalState(true);
+          renderApp();
+          toast("📂 已成功匯入並合併備份資料！");
+        } catch (err) {
+          toast("❌ 匯入失敗：請確認選擇正確的 JSON 備份檔");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function exportExcelCSV() {
+      const sortedDates = Object.keys(appState.logs).sort();
+      if (sortedDates.length === 0) {
+        toast("目前尚無可匯出的飲食紀錄");
+        return;
+      }
+
+      const headers = [
+        "日期 (Date)",
+        "餐別 (Repas)",
+        "食材名稱 (Aliment)",
+        "份量標示 (Portion)",
+        "數量",
+        "單位",
+        ...NUTRIENTS.map((n) => `${n.label} ${n.fr} (${n.unit})`)
+      ];
+
+      const rows = [headers];
+
+      sortedDates.forEach((dateStr) => {
+        const dayLog = appState.logs[dateStr];
+        let dayEntries = [];
+        MEALS.forEach((m) => {
+          const entries = (dayLog && dayLog[m.id]) || [];
+          entries.forEach((entry) => {
+            const food = findFoodByEntry(entry);
+            const mac = computeMacros(food, entry.grams);
+            rows.push([
+              dateStr,
+              `${m.id} (${m.fr})`,
+              food.name,
+              entry.portionLabel,
+              entry.grams,
+              food.unit || "g",
+              ...NUTRIENTS.map((n) => mac[n.key])
+            ]);
+          });
+          dayEntries = dayEntries.concat(entries);
+        });
+
+        if (dayEntries.length > 0) {
+          const tot = sumMealMacros(dayEntries);
+          rows.push([
+            dateStr,
+            "【當日總計 Total】",
+            "",
+            "",
+            "",
+            "",
+            ...NUTRIENTS.map((n) => tot[n.key])
+          ]);
+        }
+      });
+
+      const csvContent = rows
+        .map((r) =>
+          r
+            .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+            .join(",")
+        )
+        .join("\r\n");
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `maxence-nutrition-14nutrients-${getTodayString()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("📊 已匯出完整 14 項營養素 Excel (.csv) 報表");
+    }
+
+    // ==========================================
+    // 7. 主畫面渲染
+    // ==========================================
+    function renderApp() {
+      document.getElementById("date-selector").value = appState.date;
+      document.getElementById("btn-std-tw").classList.toggle("active", appState.standard === "TW");
+      document.getElementById("btn-std-eu").classList.toggle("active", appState.standard === "EU");
+
+      renderSyncBadge();
+      renderNutrientsOverview();
+      renderMealCards();
+    }
+
+    function renderNutrientsOverview() {
+      const dayLog = ensureDateLog(appState.date);
+      const allEntries = Object.values(dayLog).flat();
+      const totals = sumMealMacros(allEntries);
+
+      // 每日智慧協同與安全上限提醒
+      const alertsBox = document.getElementById("daily-alerts");
+      const dailyBanners = [];
+
+      if (totals.va > 900) {
+        dailyBanners.push(
+          `<div class="banner-red">⚠️ 今日維他命 A 已累積 ${totals.va} µg（超過 4 歲每日安全上限 900 µg），有喝鱈魚肝油的日子請勿再吃豬肝／雞肝等內臟類。</div>`
+        );
+      }
+      if (totals.ca >= 300 && totals.vd >= 300 && totals.vk2 >= 15) {
+        dailyBanners.push(
+          `<div class="banner-green">🦴 鈣 ＋ 維他命 D3 ＋ 維他命 K2 黃金長高三角已啟動！D3 助鈣吸收、K2 導鈣入骨。</div>`
+        );
+      }
+      alertsBox.innerHTML = dailyBanners.join("");
+
+      let reachedCount = 0;
+      const grid = document.getElementById("nutrients-grid");
+      grid.innerHTML = "";
+
+      NUTRIENTS.forEach((n) => {
+        const current = totals[n.key];
+        const target = appState.targets[n.key];
+        const rawPct = target > 0 ? (current / target) * 100 : 0;
+        const pct = Math.round(rawPct);
+        const widthPct = Math.min(100, rawPct);
+        const isDone = current >= target;
+        const isVaOver = n.key === "va" && current > 900;
+        if (isDone) reachedCount++;
+
+        const remaining =
+          n.decimals === 0 ? Math.round(target - current) : +(target - current).toFixed(n.decimals);
+
+        const statusHtml = isVaOver
+          ? `<span class="status-pill status-warn">⚠️ 偏高 (${pct}%)</span>`
+          : isDone
+          ? `<span class="status-pill status-done">✅ 達標</span>`
+          : `<span class="status-pill status-pending">${pct}%</span>`;
+
+        const remainText = isDone
+          ? `已達目標 (${pct}%)`
+          : `還差 ${remaining} ${n.unit}`;
+
+        const itemDiv = document.createElement("div");
+        itemDiv.className = `nutrient-item ${isVaOver ? "warn-high" : isDone ? "done" : ""}`;
+        itemDiv.innerHTML = `
+          <div class="nutrient-top">
+            <div class="nutrient-name">
+              ${n.icon} ${n.label}
+              <span class="fr-sub">${n.fr}</span>
+            </div>
+            ${statusHtml}
+          </div>
+          <div>
+            <div class="nutrient-numbers">
+              <div><strong>${current}</strong> / ${target} ${n.unit}</div>
+              <span class="nutrient-remain">${remainText}</span>
+            </div>
+            <div class="progress-track" style="margin-top:4px;">
+              <div class="progress-fill" style="width:${widthPct}%; background:${isVaOver ? "#C0392B" : isDone ? "#2E7D4B" : n.color};"></div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(itemDiv);
+      });
+
+      const badge = document.getElementById("achieved-badge");
+      badge.textContent = `${reachedCount} / 14 項達標`;
+      badge.className = reachedCount === 14 ? "status-pill status-done" : "status-pill status-pending";
+    }
+
+    function renderMealCards() {
+      const dayLog = ensureDateLog(appState.date);
+      const listContainer = document.getElementById("meals-list");
+      listContainer.innerHTML = "";
+
+      MEALS.forEach((meal) => {
+        const entries = dayLog[meal.id] || [];
+        const mealTotals = sumMealMacros(entries);
+
+        // 每餐吸收協同智慧提示
+        const banners = [];
+        if (mealTotals.fe >= 1.2 && mealTotals.vc >= 15) {
+          banners.push(
+            `<div class="banner-green">✨ 鐵＋維他命C同餐，非血基質鐵吸收率加成！</div>`
+          );
+        }
+        if (mealTotals.ca >= 150 && mealTotals.fe >= 1.5) {
+          banners.push(
+            `<div class="banner-amber">💡 本餐同時含高鈣與高鐵，建議下次可將乳製品與高鐵主餐錯開 1–1.5 小時，吸收更完整。</div>`
+          );
+        }
+
+        let contentHtml = "";
+        if (entries.length === 0) {
+          contentHtml = `
+            <div class="empty-meal-box" onclick="openFoodModal('${meal.id}')">
+              尚未記錄${meal.id}，點此加入食材（支援手掌大小、飯碗、克數或滴數）
+            </div>
+          `;
+        } else {
+          const rowsHtml = entries
+            .map((entry) => {
+              const food = findFoodByEntry(entry);
+              const m = computeMacros(food, entry.grams);
+              return `
+                <div class="food-log-row">
+                  <div>
+                    <div class="food-log-name">
+                      ${food.name}
+                      <span class="portion-tag">${entry.portionLabel}</span>
+                    </div>
+                    <div class="food-log-macros">
+                      蛋白 ${m.pro}g · 纖 ${m.fib}g · 鈣 ${m.ca}mg · 鎂 ${m.mg}mg · 鐵 ${m.fe}mg · 鋅 ${m.zn}mg · C ${m.vc}mg · D ${m.vd}IU · A ${m.va}µg · K2 ${m.vk2}µg · 碘 ${m.iod}µg · B12 ${m.vb12}µg · B9 ${m.vb9}µg · ω3 ${m.o3}mg
+                    </div>
+                  </div>
+                  <button type="button" class="btn-delete" title="刪除" onclick="deleteEntry('${meal.id}', '${entry.uid}')">✕</button>
+                </div>
+              `;
+            })
+            .join("");
+
+          contentHtml = `
+            <div class="food-log-list">${rowsHtml}</div>
+            <div class="meal-subtotal">
+              <strong>本餐小計：</strong>
+              <span>🥩 蛋白 <b>${mealTotals.pro}</b>g</span>
+              <span>🌾 纖 <b>${mealTotals.fib}</b>g</span>
+              <span>🦴 鈣 <b>${mealTotals.ca}</b>mg</span>
+              <span>🌿 鎂 <b>${mealTotals.mg}</b>mg</span>
+              <span>🩸 鐵 <b>${mealTotals.fe}</b>mg</span>
+              <span>⚡ 鋅 <b>${mealTotals.zn}</b>mg</span>
+              <span>🍊 C <b>${mealTotals.vc}</b>mg</span>
+              <span>☀️ D <b>${mealTotals.vd}</b>IU</span>
+              <span>🥕 A <b>${mealTotals.va}</b>µg</span>
+              <span>🍃 K2 <b>${mealTotals.vk2}</b>µg</span>
+              <span>🌊 碘 <b>${mealTotals.iod}</b>µg</span>
+              <span>🧬 B12 <b>${mealTotals.vb12}</b>µg</span>
+              <span>🥬 B9 <b>${mealTotals.vb9}</b>µg</span>
+              <span>🐟 ω3 <b>${mealTotals.o3}</b>mg</span>
+            </div>
+          `;
+        }
+
+        const card = document.createElement("div");
+        card.className = "meal-card";
+        card.innerHTML = `
+          <div class="meal-header">
+            <div class="meal-title-wrap">
+              <div class="meal-icon">${meal.icon}</div>
+              <div class="meal-title">${meal.id} <span>｜${meal.fr}</span></div>
+            </div>
+            <button type="button" class="btn btn-soft" onclick="openFoodModal('${meal.id}')">＋ 新增食物</button>
+          </div>
+          ${banners.length > 0 ? `<div class="synergy-banners">${banners.join("")}</div>` : ""}
+          ${contentHtml}
+        `;
+        listContainer.appendChild(card);
+      });
+    }
+
+    function deleteEntry(mealId, uid) {
+      const dayLog = ensureDateLog(appState.date);
+      dayLog[mealId] = (dayLog[mealId] || []).filter((item) => item.uid !== uid);
+      saveAllLocalState(true);
+      renderApp();
+      toast("已移除該筆食物紀錄");
+    }
+
+    // ==========================================
+    // 8. 新增食物彈窗邏輯
+    // ==========================================
+    function openFoodModal(mealId) {
+      appState.activeMeal = mealId;
+      if (appState.activeCategory === "自訂食材" && appState.customFoods.length === 0) {
+        appState.activeCategory = "全部";
+      }
+      document.getElementById("modal-title").textContent = `＋ 新增食物至「${mealId}」`;
+      document.getElementById("food-search").value = "";
+      document.getElementById("food-modal").classList.add("open");
+
+      renderCategoryTabs();
+      renderFoodOptions();
+      selectFood(appState.selectedFoodId);
+    }
+
+    function closeFoodModal() {
+      document.getElementById("food-modal").classList.remove("open");
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("cat-tabs");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = appState.activeCategory === cat ? "active" : "";
+        return `<button type="button" class="cat-pill ${active}" onclick="selectCategory('${cat}')">${cat}</button>`;
+      }).join("");
+
+      const isCustomTab = appState.activeCategory === "自訂食材";
+      document.getElementById("custom-creator-section").style.display = isCustomTab ? "block" : "none";
+      document.getElementById("food-picker-section").style.display =
+        isCustomTab && appState.customFoods.length === 0 ? "none" : "flex";
+      document.getElementById("modal-footer").style.display =
+        isCustomTab && appState.customFoods.length === 0 ? "none" : "flex";
+    }
+
+    function selectCategory(cat) {
+      appState.activeCategory = cat;
+      renderCategoryTabs();
+      renderFoodOptions();
+    }
+
+    function renderFoodOptions() {
+      const query = document.getElementById("food-search").value.trim().toLowerCase();
+      const filtered = getAllFoods().filter((f) => {
+        const matchCat = appState.activeCategory === "全部" || f.cat === appState.activeCategory;
+        const matchQuery =
+          !query ||
+          f.name.toLowerCase().includes(query) ||
+          (f.hint && f.hint.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById("food-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:18px; color:var(--text-light); font-size:0.82rem;">找不到符合的食材，可切換至「自訂食材」自行建立。</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((f) => {
+          const selected = f.id === appState.selectedFoodId ? "selected" : "";
+          const p = f.per100;
+          const unitNote = f.unit === "滴" ? "每滴" : `每100${f.unit}`;
+          const scale = f.unit === "滴" ? 0.01 : 1;
+          const subText =
+            f.unit === "滴"
+              ? `${unitNote}：${p.vk2 > 0 ? `K2 ${+(p.vk2 * scale).toFixed(1)}µg` : ""}${p.vd > 0 ? ` D ${Math.round(p.vd * scale)}IU` : ""}`
+              : `${unitNote}：蛋白${p.pro}g · 鈣${p.ca} · 鎂${p.mg} · 鐵${p.fe} · 鋅${p.zn} · C${p.vc}`;
+          return `
+            <button type="button" class="food-option ${selected}" onclick="selectFood('${f.id}')">
+              <div class="food-option-title">${f.name}</div>
+              <div class="food-option-sub">${subText}</div>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderStepperForUnit(unit) {
+      const wrap = document.getElementById("stepper-controls");
+      if (unit === "滴") {
+        wrap.innerHTML = `
+          <button type="button" class="step-btn" onclick="nudgeGrams(-1)">-1滴</button>
+          <div class="weight-input-wrap">
+            <input type="number" id="grams-input" min="1" max="100" step="1" value="${appState.selectedGrams}" oninput="onManualGramsInput(this.value)" />
+            <span class="weight-unit">滴</span>
+          </div>
+          <button type="button" class="step-btn" onclick="nudgeGrams(1)">+1滴</button>
+          <button type="button" class="step-btn" onclick="nudgeGrams(2)">+2滴</button>
+        `;
+      } else {
+        const u = unit || "g";
+        wrap.innerHTML = `
+          <button type="button" class="step-btn" onclick="nudgeGrams(-10)">-10${u}</button>
+          <button type="button" class="step-btn" onclick="nudgeGrams(-5)">-5${u}</button>
+          <div class="weight-input-wrap">
+            <input type="number" id="grams-input" min="0.5" max="2000" step="0.5" value="${appState.selectedGrams}" oninput="onManualGramsInput(this.value)" />
+            <span class="weight-unit">${u}</span>
+          </div>
+          <button type="button" class="step-btn" onclick="nudgeGrams(5)">+5${u}</button>
+          <button type="button" class="step-btn" onclick="nudgeGrams(10)">+10${u}</button>
+          <button type="button" class="step-btn" onclick="nudgeGrams(50)">+50${u}</button>
+        `;
+      }
+    }
+
+    function selectFood(foodId) {
+      const food = findFoodById(foodId);
+      appState.selectedFoodId = food.id;
+      const defaultAmt = food.unit === "滴" ? 1 : 50;
+      const firstPreset =
+        food.presets && food.presets[0]
+          ? food.presets[0]
+          : { label: `${defaultAmt}${food.unit}`, g: defaultAmt };
+      appState.selectedGrams = firstPreset.g;
+      appState.selectedPresetLabel = firstPreset.label;
+
+      document.getElementById("selected-food-label").textContent = food.name;
+      document.getElementById("selected-food-hint").textContent = food.hint || "";
+
+      renderStepperForUnit(food.unit);
+      renderFoodOptions();
+      renderPresetButtons(food);
+      renderLivePreview();
+    }
+
+    function renderPresetButtons(food) {
+      const wrap = document.getElementById("preset-buttons");
+      const list = food.presets || [];
+      wrap.innerHTML = list
+        .map((p, idx) => {
+          const active = appState.selectedPresetLabel === p.label ? "active" : "";
+          return `<button type="button" class="preset-btn ${active}" onclick="applyPreset(${idx})">${p.label}</button>`;
+        })
+        .join("");
+    }
+
+    function applyPreset(idx) {
+      const food = findFoodById(appState.selectedFoodId);
+      const p = food.presets[idx];
+      if (!p) return;
+      appState.selectedGrams = p.g;
+      appState.selectedPresetLabel = p.label;
+      document.getElementById("grams-input").value = p.g;
+      renderPresetButtons(food);
+      renderLivePreview();
+    }
+
+    function nudgeGrams(delta) {
+      const food = findFoodById(appState.selectedFoodId);
+      const minVal = food.unit === "滴" ? 1 : 0.5;
+      const next = Math.max(minVal, +((Number(appState.selectedGrams) || 0) + delta).toFixed(1));
+      appState.selectedGrams = next;
+      appState.selectedPresetLabel = `${next}${food.unit}`;
+      document.getElementById("grams-input").value = next;
+      renderPresetButtons(food);
+      renderLivePreview();
+    }
+
+    function onManualGramsInput(val) {
+      const food = findFoodById(appState.selectedFoodId);
+      const minVal = food.unit === "滴" ? 1 : 0.5;
+      const num = Math.max(minVal, Number(val) || minVal);
+      appState.selectedGrams = num;
+      appState.selectedPresetLabel = `${num}${food.unit}`;
+      renderPresetButtons(food);
+      renderLivePreview();
+    }
+
+    function renderLivePreview() {
+      const food = findFoodById(appState.selectedFoodId);
+      const m = computeMacros(food, appState.selectedGrams);
+      const preview = document.getElementById("live-preview");
+      preview.innerHTML = NUTRIENTS.map(
+        (n) => `<div class="preview-cell"><span>${n.icon} ${n.label.replace(" (DHA/EPA)", "")}</span><strong>${m[n.key]}${n.unit}</strong></div>`
+      ).join("");
+    }
+
+    function confirmAddFood() {
+      const food = findFoodById(appState.selectedFoodId);
+      const minVal = food.unit === "滴" ? 1 : 0.5;
+      const grams = Math.max(minVal, Number(appState.selectedGrams) || minVal);
+      const dayLog = ensureDateLog(appState.date);
+
+      const entryObj = {
+        uid: "entry_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        foodId: food.id,
+        grams: grams,
+        portionLabel: appState.selectedPresetLabel || `${grams}${food.unit}`
+      };
+
+      // 若為自訂食材，附加快照供跨裝置還原
+      if (food.cat === "自訂食材") {
+        entryObj.snapshot = {
+          name: food.name,
+          unit: food.unit,
+          per100: food.per100
+        };
+      }
+
+      dayLog[appState.activeMeal].push(entryObj);
+      saveAllLocalState(true);
+      closeFoodModal();
+      renderApp();
+      toast(`✅ 已加入「${food.name.split("｜")[0]}」至${appState.activeMeal}`);
+    }
+
+    function createCustomFood() {
+      const name = document.getElementById("cf-name").value.trim();
+      if (!name) {
+        toast("請輸入自訂食材名稱");
+        return;
+      }
+      const unit = document.getElementById("cf-unit").value || "g";
+      const presetName = document.getElementById("cf-preset-name").value.trim() || "1份";
+      const presetG = Math.max(0.5, Number(document.getElementById("cf-preset-g").value) || 1);
+
+      const per100 = {
+        pro: Math.max(0, Number(document.getElementById("cf-pro").value) || 0),
+        fib: Math.max(0, Number(document.getElementById("cf-fib").value) || 0),
+        ca: Math.max(0, Number(document.getElementById("cf-ca").value) || 0),
+        mg: Math.max(0, Number(document.getElementById("cf-mg").value) || 0),
+        fe: Math.max(0, Number(document.getElementById("cf-fe").value) || 0),
+        zn: Math.max(0, Number(document.getElementById("cf-zn").value) || 0),
+        vc: Math.max(0, Number(document.getElementById("cf-vc").value) || 0),
+        vd: Math.max(0, Number(document.getElementById("cf-vd").value) || 0),
+        va: Math.max(0, Number(document.getElementById("cf-va").value) || 0),
+        vk2: Math.max(0, Number(document.getElementById("cf-vk2").value) || 0),
+        iod: Math.max(0, Number(document.getElementById("cf-iod").value) || 0),
+        vb12: Math.max(0, Number(document.getElementById("cf-vb12").value) || 0),
+        vb9: Math.max(0, Number(document.getElementById("cf-vb9").value) || 0),
+        o3: Math.max(0, Number(document.getElementById("cf-o3").value) || 0)
+      };
+
+      const presets =
+        unit === "滴"
+          ? [
+              { label: `${presetName} (${presetG}滴)`, g: presetG },
+              { label: "1滴", g: 1 },
+              { label: "2滴", g: 2 }
+            ]
+          : [
+              { label: `${presetName} (${presetG}${unit})`, g: presetG },
+              { label: `100${unit}`, g: 100 }
+            ];
+
+      const newFood = {
+        id: "custom_" + Date.now(),
+        name: name,
+        cat: "自訂食材",
+        unit: unit,
+        per100: per100,
+        hint: "家長自訂食材 / 營養品",
+        presets: presets
+      };
+
+      appState.customFoods.push(newFood);
+      saveAllLocalState(true);
+      document.getElementById("cf-name").value = "";
+      renderCategoryTabs();
+      selectFood(newFood.id);
+      toast(`🎉 已建立自訂食材「${name}」`);
+    }
+
+    // ==========================================
+    // 9. 啟動應用程式
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", function () {
+      loadPersistedData();
+      renderApp();
+      if (appState.syncUrl) {
+        pullFromCloud({ silent: true, forceOverwriteLocal: false });
+      }
+    });
+  </script>
+</body>
+</html>
