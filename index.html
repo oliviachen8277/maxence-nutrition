@@ -41,16 +41,14 @@
       background-color: var(--bg-cream);
       color: var(--text-main);
       line-height: 1.5;
-      padding-bottom: 92px;
+      padding-bottom: 32px;
     }
 
-    /* 頂部標題欄 */
+    /* 頂部標題欄（取消置頂，隨頁面自然捲動） */
     header.app-header {
       background-color: var(--card-white);
       border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: static;
       padding: 14px 16px;
       box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
     }
@@ -594,13 +592,6 @@
       margin-left: 6px;
     }
 
-    .food-log-macros {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
     .btn-delete {
       width: 30px;
       height: 30px;
@@ -959,31 +950,6 @@
       line-height: 1.5;
     }
 
-    /* 底部浮動快捷按鈕 */
-    .fab-wrap {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 25;
-    }
-
-    .fab-btn {
-      background: var(--sage-primary);
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      box-shadow: 0 6px 20px rgba(61, 107, 76, 0.35);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .fab-btn:hover {
-      background: var(--sage-hover);
-    }
-
     /* Toast 提示 */
     .toast {
       position: fixed;
@@ -1101,13 +1067,6 @@
     </section>
 
   </main>
-
-  <!-- 浮動快速新增按鈕 -->
-  <div class="fab-wrap">
-    <button type="button" class="fab-btn" onclick="openFoodModal('早餐')">
-      <span>＋</span> 記錄飲食
-    </button>
-  </div>
 
   <!-- ================= 彈窗一：新增食物與自訂食材 ================= -->
   <div id="food-modal" class="modal-backdrop" onclick="if(event.target===this) closeFoodModal()">
@@ -3268,16 +3227,12 @@
           const rowsHtml = entries
             .map((entry) => {
               const food = findFoodByEntry(entry);
-              const m = computeMacros(food, entry.grams);
               return `
                 <div class="food-log-row">
                   <div>
                     <div class="food-log-name">
                       ${food.name}
                       <span class="portion-tag">${entry.portionLabel}</span>
-                    </div>
-                    <div class="food-log-macros">
-                      蛋白 ${m.pro}g · 纖 ${m.fib}g · 鈣 ${m.ca}mg · 鎂 ${m.mg}mg · 鐵 ${m.fe}mg · 鋅 ${m.zn}mg · C ${m.vc}mg · D ${m.vd}IU · A ${m.va}µg · K2 ${m.vk2}µg · 碘 ${m.iod}µg · B12 ${m.vb12}µg · B9 ${m.vb9}µg · ω3 ${m.o3}mg
                     </div>
                   </div>
                   <button type="button" class="btn-delete" title="刪除" onclick="deleteEntry('${meal.id}', '${entry.uid}')">✕</button>
