@@ -8,8 +8,8 @@
     :root {
       --bg: #f6f4ee;
       --card: #ffffff;
-      --primary: #2f6241;
-      --primary-hover: #244d32;
+      --primary: #2f5d42;
+      --primary-hover: #244a34;
       --primary-soft: #eaf3ec;
       --primary-border: #c1d8c7;
       --border: #e3dfd5;
@@ -317,7 +317,7 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 2px 6px rgba(47, 98, 65, 0.25);
+      box-shadow: 0 2px 6px rgba(47, 93, 66, 0.25);
     }
 
     /* 提醒橫幅 */
@@ -798,7 +798,7 @@
 
     /* 食材清單容器 */
     .food-list-box {
-      max-height: 190px;
+      max-height: 195px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       border: 1px solid #ece8df;
@@ -1282,14 +1282,15 @@
             <label>所屬分類</label>
             <select id="cf-cat">
               <option value="custom">自訂</option>
-              <option value="supplements">補劑</option>
-              <option value="dairy">乳品起司</option>
-              <option value="meat">肉類蛋</option>
-              <option value="fish">海鮮魚類</option>
-              <option value="legumes_nuts">豆類堅果</option>
-              <option value="staples">主食烘焙</option>
-              <option value="veggies">蔬菜藻類</option>
+              <option value="dairy_egg">乳製品與蛋</option>
+              <option value="meat_fish">肉類與海鮮</option>
+              <option value="legumes_nuts">豆類與堅果</option>
+              <option value="veggies">蔬菜與菇類</option>
               <option value="fruits">水果</option>
+              <option value="staples">主食與烘焙</option>
+              <option value="snacks">點心零食</option>
+              <option value="fats">油脂與調味</option>
+              <option value="supplements">保健品滴劑</option>
             </select>
           </div>
           <div class="field">
@@ -1396,7 +1397,7 @@
         <div class="note-box">
           <strong>💡 多裝置自動同步說明：</strong><br />
           1. 貼上 Google Apps Script 部署後的 <code>/exec</code> 網址與家庭 PIN，按「⬆️ 儲存並上傳本機資料」。<br />
-          2. 點擊「🔗 複製一鍵同步連結」，傳給先生或另一支手機點開後會自動綁定並清除網址 hash，避免密碼外洩。
+          2. 點擊「🔗 複製一鍵同步連結」，傳給先生或另一支手機點開後會自動綁定並拉取最新資料。
         </div>
       </div>
       <div class="modal-foot">
@@ -1452,7 +1453,7 @@
     // ========================================================
     const NUTRIENTS = [
       { key: "ca", label: "鈣", fr: "Calcium", unit: "mg", icon: "🦴", color: "#2b8cbe", dec: 0 },
-      { key: "mg", label: "鎂", fr: "Magnésium", unit: "mg", icon: "🌿", color: "#2f6241", dec: 0 },
+      { key: "mg", label: "鎂", fr: "Magnésium", unit: "mg", icon: "🌿", color: "#2f5d42", dec: 0 },
       { key: "fe", label: "鐵", fr: "Fer", unit: "mg", icon: "🩸", color: "#c9424d", dec: 1 },
       { key: "zn", label: "鋅", fr: "Zinc", unit: "mg", icon: "⚡", color: "#d67d24", dec: 1 },
       { key: "vc", label: "維他命 C", fr: "Vitamine C", unit: "mg", icon: "🍊", color: "#e56a28", dec: 0 },
@@ -1468,182 +1469,144 @@
     ];
 
     const STANDARDS = {
-      TW: { ca: 600, mg: 100, fe: 10, zn: 5, vc: 50, pro: 30, fib: 15, vd: 400, va: 400, vk2: 45, iod: 90, vb12: 1.2, vb9: 200, o3: 250 },
-      EU: { ca: 800, mg: 170, fe: 7, zn: 5.5, vc: 30, pro: 25, fib: 14, vd: 600, va: 300, vk2: 45, iod: 90, vb12: 1.5, vb9: 140, o3: 250 }
+      TW: { ca: 600, mg: 100, fe: 10, zn: 5, vc: 50, pro: 30, fib: 14, vd: 600, va: 400, vk2: 45, iod: 90, vb12: 1.2, vb9: 200, o3: 250 },
+      EU: { ca: 800, mg: 170, fe: 7, zn: 5.5, vc: 30, pro: 20, fib: 14, vd: 600, va: 300, vk2: 45, iod: 90, vb12: 1.5, vb9: 140, o3: 250 }
     };
 
     const MEALS = [
       { id: "早餐", fr: "Petit-déjeuner", icon: "🌅" },
       { id: "午餐", fr: "Déjeuner", icon: "☀️" },
-      { id: "點心", fr: "Goûter", icon: "🍎" },
-      { id: "晚餐", fr: "Dîner", icon: "🌙" }
+      { id: "晚餐", fr: "Dîner", icon: "🌙" },
+      { id: "點心", fr: "Goûter", icon: "🍎" }
     ];
 
     const CATEGORY_LIST = [
       { id: "all", label: "全部" },
-      { id: "supplements", label: "補劑" },
-      { id: "dairy", label: "乳品起司" },
-      { id: "meat", label: "肉類蛋" },
-      { id: "fish", label: "海鮮魚類" },
-      { id: "legumes_nuts", label: "豆類堅果" },
-      { id: "staples", label: "主食烘焙" },
-      { id: "veggies", label: "蔬菜藻類" },
+      { id: "dairy_egg", label: "乳製品與蛋" },
+      { id: "meat_fish", label: "肉類與海鮮" },
+      { id: "legumes_nuts", label: "豆類與堅果" },
+      { id: "veggies", label: "蔬菜與菇類" },
       { id: "fruits", label: "水果" },
+      { id: "staples", label: "主食與烘焙" },
+      { id: "snacks", label: "點心零食" },
+      { id: "fats", label: "油脂與調味" },
+      { id: "supplements", label: "保健品滴劑" },
       { id: "custom", label: "自訂" }
     ];
 
-    // 協助快速建立每 100 基準或每 1 單位食物
-    function mkFood(id, name, fr, cat, unit, per100, hint, presets) {
-      return { id, name, fr, cat, unit, per100, hint, presets, isCustom: false };
+    function mkFood(id, name, fr, cat, unit, per100, hint, presets, keywords = "") {
+      return { id, name, fr, cat, unit, per100, hint, presets, keywords, isCustom: false };
     }
 
-    // 完整內建食材資料庫（含全部 14 項營養素）
+    // 完整內建食材資料庫（每 100g / 100ml / 100滴 統一儲存，含全部 14 項營養素）
     const PRESET_FOODS = [
-      // === 補劑 (supplements) ===
-      mkFood("mollers_natural", "挪威 Möller's 鱈魚肝油（原味）", "Huile de foie de morue Natural", "supplements", "ml",
+      // === ★ 點心零食 (snacks) ===
+      mkFood("imei_sesame_fish", "義美芝麻小魚乾", "Anchois séchés au sésame (I-Mei)", "snacks", "g",
+        { ca:1300, mg:180, fe:8, zn:5.3, vc:0, pro:44, fib:1.1, vd:520, va:17, vk2:1, iod:115, vb12:24, vb9:20, o3:950 },
+        "依常見配方推估均值，實際數值可能隨小魚與芝麻比例浮動；屬高鈣高蛋白高碘高B12零食，幼童食用請留意細嚼慢嚥與鈉含量。",
+        [{ label:"少量 (5g)", g:5 }, { label:"1小撮 (10g)", g:10 }, { label:"1小把 (15g)", g:15 }, { label:"1小包 (20g)", g:20 }],
+        "魚乾 小魚 芝麻 義美 I-Mei anchois sésame"),
+      mkFood("blinis", "Labeyrie 迷你法式薄餅 (24片裝)", "Blinis Cocktails Labeyrie", "snacks", "g",
+        { ca:55, mg:15, fe:1.1, zn:0.6, vc:0, pro:7.2, fib:1.8, vd:12, va:35, vk2:1, iod:8, vb12:0.35, vb9:22, o3:180 },
+        "每片約 7g，含菜籽油 Omega-3，適合當點心。",
+        [{ label:"2片 (14g)", g:14 }, { label:"3片 (21g)", g:21 }, { label:"4片 (28g)", g:28 }, { label:"5片 (35g)", g:35 }],
+        "薄餅 法式薄餅 blinis labeyrie"),
+
+      // === 保健品滴劑 (supplements) ===
+      mkFood("mollers_natural", "挪威 Möller's 鱈魚肝油（原味 Natural）", "Huile de foie de morue Möller's Nature", "supplements", "ml",
         { ca:0, mg:0, fe:0, zn:0, vc:0, pro:0, fib:0, vd:8000, va:5000, vk2:0, iod:0, vb12:0, vb9:0, o3:20000 },
         "每 5 ml 含 D3 400 IU、維他命 A 250 µg、Omega-3 1000 mg。每日嚴格控制在 5 ml 內。",
-        [{ label:"2.5ml", g:2.5 }, { label:"每日建議 5ml", g:5 }]),
-      mkFood("mollers_lemon", "挪威 Möller's 鱈魚肝油（檸檬口味）", "Huile de foie de morue Citron", "supplements", "ml",
+        [{ label:"2.5ml 半茶匙", g:2.5 }, { label:"5ml 1茶匙", g:5 }],
+        "魚油 鱈魚肝油 mollers omega3 d3"),
+      mkFood("mollers_lemon", "挪威 Möller's 鱈魚肝油（檸檬口味 Lemon）", "Huile de foie de morue Möller's Citron", "supplements", "ml",
         { ca:0, mg:0, fe:0, zn:0, vc:0, pro:0, fib:0, vd:8000, va:5000, vk2:0, iod:0, vb12:0, vb9:0, o3:20000 },
-        "每 5 ml 含 D3 400 IU、維他命 A 250 µg、Omega-3 1000 mg。天然檸檬清香好入口。",
-        [{ label:"2.5ml", g:2.5 }, { label:"每日建議 5ml", g:5 }]),
-      mkFood("dplantes_k2", "維生素 K2 滴劑 (D.Plantes MK-7)", "Vitamine K2 MK-7", "supplements", "滴",
+        "每 5 ml 含 D3 400 IU、維他命 A 250 µg、Omega-3 1000 mg。每日嚴格控制在 5 ml 內。",
+        [{ label:"2.5ml 半茶匙", g:2.5 }, { label:"5ml 1茶匙", g:5 }],
+        "魚油 檸檬 鱈魚肝油 mollers citron"),
+      mkFood("dplantes_k2", "D.Plantes 維生素 K2 MK-7 滴劑", "Vitamine K2 MK-7 D.Plantes", "supplements", "滴",
         { ca:0, mg:0, fe:0, zn:0, vc:0, pro:0, fib:0, vd:0, va:0, vk2:1500, iod:0, vb12:0, vb9:0, o3:0 },
         "每 1 滴 = 15 µg K2 MK-7，油基植物來源，協助導鈣入骨。",
-        [{ label:"1滴 (15µg)", g:1 }, { label:"2滴 (30µg)", g:2 }, { label:"3滴 (45µg)", g:3 }]),
-      mkFood("vit_d3_drops", "維生素 D3 滴劑 (ZymaD 10 000 UI/ml)", "ZymaD Viatris", "supplements", "滴",
+        [{ label:"1滴 (15µg)", g:1 }, { label:"2滴 (30µg)", g:2 }, { label:"3滴 (45µg)", g:3 }],
+        "k2 mk7 dplantes 滴劑"),
+      mkFood("vit_d3_drops", "ZymaD 10 000 UI/ml 維生素D3滴劑 (Viatris)", "ZymaD Vitamine D3", "supplements", "滴",
         { ca:0, mg:0, fe:0, zn:0, vc:0, pro:0, fib:0, vd:30000, va:0, vk2:0, iod:0, vb12:0, vb9:0, o3:0 },
-        "法國藥局經典滴劑，每 1 滴 = 300 IU D3。有喝 5 ml 魚油時補 1 滴即可。",
-        [{ label:"1滴 (300 IU)", g:1 }, { label:"2滴 (600 IU)", g:2 }, { label:"3滴 (900 IU)", g:3 }]),
+        "1ml≈33滴，每 1 滴 = 300 IU D3。有喝 5 ml 魚油可再補 1 滴即可。",
+        [{ label:"1滴 (300IU)", g:1 }, { label:"2滴 (600IU)", g:2 }, { label:"3滴 (900IU)", g:3 }],
+        "d3 zymad viatris 維他命d 滴劑"),
 
-      // === 乳品起司 (dairy) ===
-      mkFood("milk", "全脂鮮奶", "Lait entier", "dairy", "ml",
+      // === 乳製品與蛋 (dairy_egg) ===
+      mkFood("milk", "全脂鮮奶", "Lait entier", "dairy_egg", "ml",
         { ca:120, mg:11, fe:0.03, zn:0.4, vc:1, pro:3.3, fib:0, vd:4, va:42, vk2:1, iod:18, vb12:0.45, vb9:5, o3:5 },
         "全脂鮮奶同時是重要的補鈣與補碘飲品。",
         [{ label:"小杯 (150ml)", g:150 }, { label:"馬克杯 (200ml)", g:200 }]),
-      mkFood("yogurt", "無糖原味優格", "Yaourt nature", "dairy", "g",
+      mkFood("yogurt", "無糖原味優格", "Yaourt nature", "dairy_egg", "g",
         { ca:145, mg:13, fe:0.05, zn:0.5, vc:0.5, pro:4.3, fib:0, vd:4, va:38, vk2:2, iod:22, vb12:0.5, vb9:9, o3:5 },
         "法國標準一罐 125g 可提供約 180mg 鈣與 27µg 碘。",
         [{ label:"半杯 (60g)", g:60 }, { label:"1杯 (125g)", g:125 }]),
-      mkFood("emmental_comte", "艾曼達／孔泰起司", "Emmental / Comté", "dairy", "g",
+      mkFood("greek_yogurt", "希臘優格", "Yaourt grec", "dairy_egg", "g",
+        { ca:110, mg:11, fe:0.07, zn:0.5, vc:0, pro:9.0, fib:0, vd:4, va:45, vk2:2, iod:20, vb12:0.6, vb9:7, o3:5 },
+        "蛋白質濃度高，口感綿密滑順。",
+        [{ label:"半碗 (60g)", g:60 }, { label:"1小碗 (120g)", g:120 }]),
+      mkFood("emmental_comte", "孔泰／艾曼達起司", "Comté / Emmental", "dairy_egg", "g",
         { ca:975, mg:38, fe:0.25, zn:4.3, vc:0, pro:28, fib:0, vd:16, va:280, vk2:34, iod:33, vb12:1.9, vb9:13, o3:28 },
         "熟成硬質起司富含高吸收率鈣質、維他命 K2 與鋅。",
         [{ label:"小塊 (20g)", g:20 }, { label:"1份 (30g)", g:30 }]),
-      mkFood("parmesan", "帕瑪森起司", "Parmesan", "dairy", "g",
-        { ca:1180, mg:44, fe:0.8, zn:3.8, vc:0, pro:35.8, fib:0, vd:21, va:270, vk2:18, iod:38, vb12:1.2, vb9:7, o3:30 },
-        "鈣質與蛋白質密度極高，撒在通心粉上超加分。",
-        [{ label:"1湯匙 (10g)", g:10 }, { label:"1份 (20g)", g:20 }]),
-      mkFood("mozzarella", "莫札瑞拉起司", "Mozzarella", "dairy", "g",
+      mkFood("mozzarella", "莫札瑞拉起司", "Mozzarella", "dairy_egg", "g",
         { ca:505, mg:20, fe:0.4, zn:2.9, vc:0, pro:22.2, fib:0, vd:16, va:179, vk2:12, iod:15, vb12:2.3, vb9:7, o3:18 },
         "溫和少鹽、口感軟嫩，適合 4 歲幼兒單吃或焗烤。",
         [{ label:"1小球 (25g)", g:25 }, { label:"1份 (50g)", g:50 }]),
-      mkFood("butter", "奶油（無鹽／微鹽）", "Beurre doux / demi-sel", "dairy", "g",
-        { ca:15, mg:2, fe:0.1, zn:0.1, vc:0, pro:0.7, fib:0, vd:44, va:700, vk2:15, iod:3, vb12:0.2, vb9:3, o3:30 },
-        "草飼乳脂含維他命 A 與少量 K2，幫助脂溶性維生素吸收。",
-        [{ label:"薄抹 (7g)", g:7 }, { label:"1小塊 (10g)", g:10 }]),
-
-      // === 肉類蛋 (meat) ===
-      mkFood("egg", "煮熟全蛋", "Œuf entier cuit", "meat", "g",
+      mkFood("egg", "水煮／煎蛋", "Œuf cuit", "dairy_egg", "g",
         { ca:50, mg:12, fe:1.8, zn:1.2, vc:0, pro:12.6, fib:0, vd:82, va:160, vk2:15, iod:48, vb12:1.1, vb9:44, o3:75 },
         "全能成長食材：含碘、B12、K2、D、葉酸與優質蛋白。",
         [{ label:"半顆 (25g)", g:25 }, { label:"1顆 (50g)", g:50 }]),
-      mkFood("egg_yolk", "熟蛋黃", "Jaune d'œuf cuit", "meat", "g",
-        { ca:129, mg:11, fe:5.5, zn:2.9, vc:0, pro:15.9, fib:0, vd:218, va:380, vk2:32, iod:110, vb12:2.0, vb9:146, o3:180 },
-        "全蛋營養濃縮區，富含葉酸、碘、K2 與鐵。",
-        [{ label:"1顆蛋黃 (18g)", g:18 }, { label:"2顆蛋黃 (36g)", g:36 }]),
-      mkFood("beef", "瘦牛肉（熟）", "Bœuf maigre cuit", "meat", "g",
-        { ca:12, mg:24, fe:3.1, zn:5.8, vc:0, pro:28.5, fib:0, vd:8, va:5, vk2:2, iod:4, vb12:2.6, vb9:8, o3:20 },
-        "補鋅與血基質鐵主力，吸收率遠勝植物鐵。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"1手掌 (80g)", g:80 }]),
-      mkFood("duck", "鴨肉（熟）", "Canard cuit", "meat", "g",
-        { ca:12, mg:20, fe:3.6, zn:2.6, vc:0, pro:24.5, fib:0, vd:8, va:22, vk2:3, iod:5, vb12:0.4, vb9:10, o3:40 },
-        "紅肌禽肉，含鐵量為雞胸肉 4–6 倍。",
+
+      // === 肉類與海鮮 (meat_fish) ===
+      mkFood("cabillaud", "煮好的鱈魚", "Cabillaud cuit", "meat_fish", "g",
+        { ca:14, mg:32, fe:0.3, zn:0.5, vc:0, pro:22.8, fib:0, vd:44, va:12, vk2:0, iod:135, vb12:1.1, vb9:8, o3:240 },
+        "天然「碘」與白肉蛋白冠軍！50g 即可補進近 70µg 碘。",
         [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("pork", "豬里肌／梅花肉（熟）", "Porc cuit", "meat", "g",
-        { ca:8, mg:26, fe:1.3, zn:2.4, vc:0, pro:27.0, fib:0, vd:20, va:2, vk2:4, iod:3, vb12:0.7, vb9:4, o3:15 },
-        "家常優質蛋白，肉類因子可助攻同餐蔬菜鐵吸收。",
+      mkFood("saumon", "煮好的鮭魚", "Saumon cuit", "meat_fish", "g",
+        { ca:13, mg:30, fe:0.5, zn:0.6, vc:0, pro:22.5, fib:0, vd:440, va:45, vk2:0, iod:26, vb12:3.2, vb9:26, o3:1850 },
+        "富含天然維他命 D、B12 與高濃度 Omega-3 (DHA/EPA)。",
         [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("chicken", "雞肉（熟）", "Poulet cuit", "meat", "g",
+      mkFood("truite", "煮好的鱒魚", "Truite cuite", "meat_fish", "g",
+        { ca:25, mg:31, fe:0.4, zn:0.6, vc:0, pro:22.9, fib:0, vd:520, va:55, vk2:0, iod:18, vb12:4.5, vb9:15, o3:980 },
+        "低重金屬風險的優質魚類，維他命 D 與 B12 含量極高。",
+        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
+      mkFood("thon", "煮好的鮪魚", "Thon cuit", "meat_fish", "g",
+        { ca:10, mg:38, fe:1.3, zn:0.8, vc:0, pro:28.0, fib:0, vd:160, va:25, vk2:0, iod:18, vb12:2.5, vb9:5, o3:320 },
+        "高蛋白魚類，建議 4 歲幼兒每週不超過 1 次。",
+        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
+      mkFood("maquereau", "煮好的鯖魚", "Maquereau cuit", "meat_fish", "g",
+        { ca:15, mg:76, fe:1.6, zn:0.9, vc:0, pro:23.8, fib:0, vd:360, va:50, vk2:0, iod:55, vb12:8.7, vb9:5, o3:2450 },
+        "Omega-3、B12 與鎂含量皆非常突出，注意挑除細刺。",
+        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
+      mkFood("chicken", "煮熟雞肉／雞胸", "Poulet cuit", "meat_fish", "g",
         { ca:11, mg:25, fe:0.9, zn:1.6, vc:0, pro:26.0, fib:0, vd:8, va:15, vk2:8, iod:4, vb12:0.3, vb9:6, o3:25 },
         "軟嫩好入口，雞腿肉含少量天然 K2。",
         [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("lamb", "羊肉（熟）", "Agneau cuit", "meat", "g",
-        { ca:15, mg:23, fe:2.2, zn:4.2, vc:0, pro:26.0, fib:0, vd:4, va:0, vk2:2, iod:3, vb12:2.5, vb9:18, o3:45 },
-        "優質紅肉，含鐵、鋅與維生素 B12 皆高。",
+      mkFood("beef", "煮熟牛肉", "Bœuf cuit", "meat_fish", "g",
+        { ca:12, mg:24, fe:3.1, zn:5.8, vc:0, pro:28.5, fib:0, vd:8, va:5, vk2:2, iod:4, vb12:2.6, vb9:8, o3:20 },
+        "補鋅與血基質鐵主力，吸收率遠勝植物鐵。",
         [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("boudin_noir", "法式血腸", "Boudin noir", "meat", "g",
-        { ca:35, mg:18, fe:22.0, zn:1.6, vc:0, pro:14.0, fib:0, vd:12, va:25, vk2:1, iod:4, vb12:1.5, vb9:10, o3:20 },
-        "含鐵量極高，去腸衣壓碎拌馬鈴薯泥非常適合幼兒。",
-        [{ label:"少量 (30g)", g:30 }, { label:"半條 (50g)", g:50 }]),
-      mkFood("liver", "豬肝／雞肝（熟）", "Foie", "meat", "g",
-        { ca:10, mg:20, fe:11.5, zn:4.0, vc:18, pro:25.0, fib:0, vd:35, va:4500, vk2:5, iod:10, vb12:22.0, vb9:500, o3:50 },
-        "維他命 A 極高！有喝魚油時請偶爾少量（建議 1–2 週一次 20g）。",
-        [{ label:"偶爾少量 (20g)", g:20 }, { label:"35g", g:35 }]),
-      mkFood("cordon_bleu", "藍帶起司火腿雞排（熟）", "Cordon bleu", "meat", "g",
+      mkFood("pork", "煮熟豬肉", "Porc cuit", "meat_fish", "g",
+        { ca:8, mg:26, fe:1.3, zn:2.4, vc:0, pro:27.0, fib:0, vd:20, va:2, vk2:4, iod:3, vb12:0.7, vb9:4, o3:15 },
+        "家常優質蛋白，肉類因子可助攻同餐蔬菜鐵吸收。",
+        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
+      mkFood("poisson_pane", "煮熟酥炸魚排", "Poisson pané cuit", "meat_fish", "g",
+        { ca:25, mg:22, fe:0.6, zn:0.5, vc:0, pro:12.5, fib:1.5, vd:35, va:12, vk2:0, iod:65, vb12:1.2, vb9:14, o3:220 },
+        "保留天然碘與 B12，烤箱烘烤較清爽。",
+        [{ label:"1條 (30g)", g:30 }, { label:"1片 (100g)", g:100 }]),
+      mkFood("cordon_bleu", "煮熟藍帶起司火腿雞排", "Cordon bleu cuit", "meat_fish", "g",
         { ca:95, mg:18, fe:0.9, zn:1.1, vc:0, pro:14.5, fib:1.2, vd:8, va:45, vk2:8, iod:8, vb12:0.5, vb9:10, o3:35 },
         "內餡起司提供額外鈣質與 K2。",
         [{ label:"半片 (50g)", g:50 }, { label:"1片 (100g)", g:100 }]),
 
-      // === 海鮮魚類 (fish) ===
-      mkFood("cabillaud", "煮好的鱈魚", "Cabillaud cuit", "fish", "g",
-        { ca:14, mg:32, fe:0.3, zn:0.5, vc:0, pro:22.8, fib:0, vd:44, va:12, vk2:0, iod:135, vb12:1.1, vb9:8, o3:240 },
-        "天然「碘」與白肉蛋白冠軍！50g 即可補進近 70µg 碘。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("saumon", "煮好的鮭魚", "Saumon cuit", "fish", "g",
-        { ca:13, mg:30, fe:0.5, zn:0.6, vc:0, pro:22.5, fib:0, vd:440, va:45, vk2:0, iod:26, vb12:3.2, vb9:26, o3:1850 },
-        "富含天然維他命 D、B12 與高濃度 Omega-3 (DHA/EPA)。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("truite", "煮好的鱒魚", "Truite cuite", "fish", "g",
-        { ca:25, mg:31, fe:0.4, zn:0.6, vc:0, pro:22.9, fib:0, vd:520, va:55, vk2:0, iod:18, vb12:4.5, vb9:15, o3:980 },
-        "低重金屬風險的優質魚類，維他命 D 與 B12 含量極高。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("thon", "煮好的鮪魚", "Thon cuit", "fish", "g",
-        { ca:10, mg:38, fe:1.3, zn:0.8, vc:0, pro:28.0, fib:0, vd:160, va:25, vk2:0, iod:18, vb12:2.5, vb9:5, o3:320 },
-        "高蛋白魚類，建議 4 歲幼兒每週不超過 1 次。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("maquereau", "煮好的鯖魚", "Maquereau cuit", "fish", "g",
-        { ca:15, mg:76, fe:1.6, zn:0.9, vc:0, pro:23.8, fib:0, vd:360, va:50, vk2:0, iod:55, vb12:8.7, vb9:5, o3:2450 },
-        "Omega-3、B12 與鎂含量皆非常突出，注意挑除細刺。",
-        [{ label:"半手掌 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("sardines", "沙丁魚", "Sardines", "fish", "g",
-        { ca:330, mg:39, fe:2.7, zn:1.3, vc:0, pro:24.6, fib:0, vd:320, va:32, vk2:0, iod:35, vb12:8.9, vb9:10, o3:1480 },
-        "連軟骨一起吃可同時補鈣、D3、Omega-3 與 B12。",
-        [{ label:"2尾小魚 (40g)", g:40 }, { label:"70g", g:70 }]),
-      mkFood("poisson_pane", "煮好的酥炸魚排", "Poisson pané cuit", "fish", "g",
-        { ca:25, mg:22, fe:0.6, zn:0.5, vc:0, pro:12.5, fib:1.5, vd:35, va:12, vk2:0, iod:65, vb12:1.2, vb9:14, o3:220 },
-        "保留天然碘與 B12，烤箱烘烤較清爽。",
-        [{ label:"1條 (30g)", g:30 }, { label:"1片 (100g)", g:100 }]),
-      mkFood("clams", "蛤蜊肉（熟）", "Palourdes / Coques", "fish", "g",
-        { ca:65, mg:35, fe:10.5, zn:2.2, vc:0, pro:18.5, fib:0, vd:10, va:65, vk2:0, iod:120, vb12:20.0, vb9:28, o3:360 },
-        "海鮮補鐵冠軍，並富含天然碘與維生素 B12。",
-        [{ label:"約6-8顆 (30g)", g:30 }, { label:"50g", g:50 }]),
-      mkFood("mussels", "淡菜（熟）", "Moules cuites", "fish", "g",
-        { ca:33, mg:37, fe:6.2, zn:2.5, vc:8, pro:23.0, fib:0, vd:10, va:90, vk2:0, iod:115, vb12:18.0, vb9:42, o3:620 },
-        "法國常見高鐵高鋅貝類，水煮挑肉切碎拌飯。",
-        [{ label:"30g", g:30 }, { label:"50g", g:50 }]),
-      mkFood("oysters", "全熟牡蠣", "Huîtres cuites", "fish", "g",
-        { ca:45, mg:40, fe:6.0, zn:16.0, vc:3, pro:11.0, fib:0, vd:20, va:80, vk2:0, iod:110, vb12:16.0, vb9:15, o3:550 },
-        "務必徹底煮熟再給 4 歲幼兒吃，鋅含量極高。",
-        [{ label:"2顆熟 (30g)", g:30 }, { label:"50g", g:50 }]),
-
-      // === 豆類堅果 (legumes_nuts) ===
-      mkFood("tofu", "傳統板豆腐", "Tofu ferme", "legumes_nuts", "g",
+      // === 豆類與堅果 (legumes_nuts) ===
+      mkFood("tofu", "板豆腐", "Tofu ferme", "legumes_nuts", "g",
         { ca:160, mg:45, fe:2.5, zn:1.1, vc:0, pro:11.5, fib:1.2, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:22, o3:0 },
         "植物性高鈣蛋白首選。",
         [{ label:"半塊 (50g)", g:50 }, { label:"80g", g:80 }]),
-      mkFood("dried_tofu", "小方豆干", "Tofu séché", "legumes_nuts", "g",
-        { ca:280, mg:75, fe:4.2, zn:1.8, vc:0, pro:18.0, fib:2.0, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:30, o3:0 },
-        "鈣與鐵高度濃縮，搭配甜椒與肉絲快炒更好吸收。",
-        [{ label:"1片 (35g)", g:35 }, { label:"2片 (70g)", g:70 }]),
-      mkFood("edamame", "毛豆仁（熟）", "Edamame", "legumes_nuts", "g",
-        { ca:63, mg:64, fe:2.3, zn:1.4, vc:6, pro:11.9, fib:5.2, vd:0, va:15, vk2:0, iod:2, vb12:0, vb9:311, o3:0 },
-        "葉酸（B9）與膳食纖維超豐富。",
-        [{ label:"2湯匙 (40g)", g:40 }, { label:"半碗 (80g)", g:80 }]),
-      mkFood("red_lentils", "煮熟紅扁豆", "Lentilles corail cuites", "legumes_nuts", "g",
-        { ca:19, mg:36, fe:3.3, zn:1.3, vc:1.5, pro:9.0, fib:7.9, vd:0, va:1, vk2:0, iod:1, vb12:0, vb9:181, o3:0 },
-        "煮熟自然化成泥，加入番茄肉醬孩子超愛。",
-        [{ label:"3湯匙 (60g)", g:60 }, { label:"半碗 (100g)", g:100 }]),
       mkFood("green_lentils", "煮熟綠扁豆", "Lentilles vertes cuites", "legumes_nuts", "g",
         { ca:19, mg:36, fe:3.3, zn:1.3, vc:1.5, pro:9.0, fib:7.9, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:181, o3:20 },
         "高葉酸、高纖與植物鐵代表。",
@@ -1652,30 +1615,22 @@
         { ca:19, mg:35, fe:3.2, zn:1.25, vc:1.5, pro:8.8, fib:7.6, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:175, o3:20 },
         "燉煮口感綿密，植物蛋白與纖維豐富。",
         [{ label:"2湯匙 (35g)", g:35 }, { label:"半碗 (85g)", g:85 }]),
-      mkFood("white_beans", "白腰豆（熟）", "Haricots blancs cuits", "legumes_nuts", "g",
+      mkFood("white_beans", "煮熟白腰豆", "Haricots blancs cuits", "legumes_nuts", "g",
         { ca:90, mg:63, fe:3.7, zn:1.4, vc:0, pro:9.7, fib:6.3, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:81, o3:40 },
         "豆類高鈣高鐵雙料王，同時補鎂。",
         [{ label:"2湯匙 (35g)", g:35 }, { label:"半碗 (85g)", g:85 }]),
-      mkFood("chickpeas", "鷹嘴豆／鸚嘴豆（熟）", "Pois chiches cuits", "legumes_nuts", "g",
+      mkFood("chickpeas", "煮熟鷹嘴豆／鸚嘴豆", "Pois chiches cuits", "legumes_nuts", "g",
         { ca:49, mg:48, fe:2.9, zn:1.5, vc:1.3, pro:8.9, fib:7.6, vd:0, va:1, vk2:0, iod:2, vb12:0, vb9:172, o3:40 },
         "做成鷹嘴豆泥（Houmous）抹酸種麵包很受歡迎。",
         [{ label:"2湯匙 (35g)", g:35 }, { label:"半碗 (85g)", g:85 }]),
-      mkFood("pumpkin_seeds", "南瓜籽仁", "Graines de courge", "legumes_nuts", "g",
+      mkFood("pumpkin_seeds", "南瓜籽", "Graines de courge", "legumes_nuts", "g",
         { ca:46, mg:520, fe:8.5, zn:8.0, vc:1.9, pro:30.2, fib:6.0, vd:0, va:1, vk2:0, iod:2, vb12:0, vb9:58, o3:0 },
         "每 10g 約含 0.8mg 鋅、52mg 鎂、0.85mg 鐵，每日補鎂神隊友。",
         [{ label:"半匙 (5g)", g:5 }, { label:"每日定額 (10g)", g:10 }]),
-      mkFood("sunflower_seeds", "葵花籽仁", "Graines de tournesol", "legumes_nuts", "g",
+      mkFood("sunflower_seeds", "葵花籽", "Graines de tournesol", "legumes_nuts", "g",
         { ca:78, mg:320, fe:5.2, zn:5.2, vc:1.4, pro:20.8, fib:8.6, vd:0, va:3, vk2:0, iod:2, vb12:0, vb9:227, o3:0 },
         "每 10g 約含 0.52mg 鋅、32mg 鎂，天然維生素 E 豐富。",
         [{ label:"半匙 (5g)", g:5 }, { label:"10g", g:10 }]),
-      mkFood("black_sesame", "黑芝麻／純醬", "Sésame noir", "legumes_nuts", "g",
-        { ca:975, mg:350, fe:12.0, zn:6.2, vc:0, pro:19.0, fib:11.8, vd:0, va:1, vk2:0, iod:2, vb12:0, vb9:97, o3:0 },
-        "磨粉或純醬吸收率佳，鈣鎂鐵都很高。",
-        [{ label:"半茶匙 (5g)", g:5 }, { label:"1茶匙 (10g)", g:10 }]),
-      mkFood("chia_seeds", "奇亞籽", "Graines de chia", "legumes_nuts", "g",
-        { ca:631, mg:335, fe:7.7, zn:4.6, vc:1.6, pro:16.5, fib:34.4, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:49, o3:0 },
-        "建議泡軟拌入優格或燕麥粥食用，高鈣高纖高鎂。",
-        [{ label:"1茶匙 (5g)", g:5 }, { label:"10g", g:10 }]),
       mkFood("pecan", "山胡桃", "Noix de pécan", "legumes_nuts", "g",
         { ca:70, mg:121, fe:2.5, zn:4.5, vc:1.1, pro:9.2, fib:9.6, vd:0, va:3, vk2:0, iod:2, vb12:0, vb9:22, o3:0 },
         "含鋅量高，建議剝碎給 4 歲幼兒食用。",
@@ -1693,98 +1648,28 @@
         "高鋅高鎂，口感較軟適合幼兒。",
         [{ label:"約6-7顆 (10g)", g:10 }, { label:"15g", g:15 }]),
 
-      // === 主食烘焙 (staples) ===
-      mkFood("white_rice", "煮好的白飯", "Riz blanc cuit", "staples", "g",
-        { ca:5, mg:12, fe:0.2, zn:0.5, vc:0, pro:2.7, fib:0.4, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:3, o3:0 },
-        "基礎能量來源，可混藜麥增加鎂與纖維。",
-        [{ label:"半碗 (80g)", g:80 }, { label:"七分滿 (120g)", g:120 }]),
-      mkFood("quinoa", "煮熟藜麥", "Quinoa cuit", "staples", "g",
-        { ca:17, mg:64, fe:1.5, zn:1.1, vc:0, pro:4.4, fib:2.8, vd:0, va:1, vk2:0, iod:2, vb12:0, vb9:42, o3:30 },
-        "完全蛋白全穀物，補鎂與葉酸極佳。",
-        [{ label:"2湯匙 (30g)", g:30 }, { label:"半碗 (85g)", g:85 }]),
-      mkFood("couscous", "煮熟北非小米", "Couscous / Semoule cuit", "staples", "g",
-        { ca:8, mg:8, fe:0.4, zn:0.3, vc:0, pro:3.8, fib:1.4, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:15, o3:5 },
-        "顆粒細軟好消化，適合搭配燉蔬菜與豆類。",
-        [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (80g)", g:80 }]),
-      mkFood("coquillettes", "煮好 Barilla 通心粉", "Coquillettes Barilla cuites", "staples", "g",
-        { ca:8, mg:18, fe:0.6, zn:0.5, vc:0, pro:4.8, fib:1.4, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:7, o3:0 },
-        "杜蘭小麥通心粉，適合拌奶油與起司。",
-        [{ label:"半碗 (80g)", g:80 }, { label:"兒童一盤 (120g)", g:120 }]),
-      mkFood("tagliatelles_cooked", "義大利生鮮雞蛋寬麵（煮熟瀝乾）", "Tagliatelles fraîches aux œufs (cuites égouttées)", "staples", "g",
-        { ca:16, mg:19, fe:0.66, zn:0.58, vc:0, pro:5.6, fib:1.2, vd:4.2, va:8.8, vk2:0.4, iod:2.4, vb12:0.05, vb9:9.8, o3:0 },
-        "依每 1g 煮熟瀝乾估算基準換算（每 100g）。",
-        [{ label:"半球熟重 (35g)", g:35 }, { label:"約1球熟重 (65g)", g:65 }, { label:"幼兒小碗 (80g)", g:80 }, { label:"100g", g:100 }]),
-      mkFood("tagliatelles_raw", "義大利生鮮雞蛋寬麵（生重）", "Tagliatelles fraîches aux œufs (crues)", "staples", "g",
-        { ca:27.8, mg:36.1, fe:1.39, zn:1.11, vc:0, pro:10.0, fib:2.22, vd:8.33, va:16.7, vk2:0.83, iod:5.56, vb12:0.11, vb9:18.1, o3:0 },
-        "1球生麵 36g 基準：鈣10mg、鎂13mg、鐵0.5mg、鋅0.4mg、蛋白3.6g、纖0.8g、D 3IU、A 6µg、K2 0.3µg、碘2µg、B12 0.04µg、葉酸6.5µg（扣除水煮流失，若按生重計則為10µg）。",
-        [{ label:"半球生麵 (18g)", g:18 }, { label:"1球生麵 (36g)", g:36 }, { label:"1.5球生麵 (54g)", g:54 }, { label:"2球生麵 (72g)", g:72 }]),
-      mkFood("oats", "燕麥片", "Flocons d'avoine", "staples", "g",
-        { ca:54, mg:138, fe:4.3, zn:3.6, vc:0, pro:13.5, fib:10.0, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:32, o3:0 },
-        "煮鮮奶燕麥粥可同時補鈣、鎂、鋅與纖維。",
-        [{ label:"3湯匙 (25g)", g:25 }, { label:"半碗 (40g)", g:40 }]),
-      mkFood("potato", "煮好的馬鈴薯", "Pomme de terre cuite", "staples", "g",
-        { ca:5, mg:22, fe:0.3, zn:0.3, vc:13, pro:2.0, fib:1.8, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:15, o3:0 },
-        "澱粉能保護維他命 C 減少加熱流失。",
-        [{ label:"半顆 (80g)", g:80 }, { label:"1顆中型 (150g)", g:150 }]),
-      mkFood("sweet_potato", "煮好的地瓜", "Patate douce cuite", "staples", "g",
-        { ca:27, mg:18, fe:0.6, zn:0.2, vc:16, pro:1.6, fib:3.0, vd:0, va:787, vk2:0, iod:2, vb12:0, vb9:11, o3:0 },
-        "β-胡蘿蔔素（安全植物性維他命 A 前驅物）與纖維豐富。",
-        [{ label:"半條 (80g)", g:80 }, { label:"1條小 (150g)", g:150 }]),
-      mkFood("pain_levain", "天然酵母酸種麵包", "Pain au levain", "staples", "g",
-        { ca:20, mg:32, fe:1.5, zn:1.0, vc:0, pro:8.5, fib:3.5, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:28, o3:0 },
-        "天然發酵分解植酸，讓鐵、鋅、鎂更好吸收。",
-        [{ label:"1小片 (25g)", g:25 }, { label:"1大片 (40g)", g:40 }]),
-      mkFood("croissant", "可頌", "Croissant", "staples", "g",
-        { ca:35, mg:20, fe:1.2, zn:0.7, vc:0, pro:8.2, fib:2.4, vd:12, va:180, vk2:4, iod:6, vb12:0.2, vb9:25, o3:10 },
-        "Maxence 最愛的法式可頌！純奶油製作含天然維他命 A。",
-        [{ label:"半個 (25g)", g:25 }, { label:"1個 (50g)", g:50 }]),
-      mkFood("pain_chocolat", "巧克力可頌", "Pain au chocolat", "staples", "g",
-        { ca:38, mg:38, fe:2.1, zn:0.9, vc:0, pro:7.8, fib:3.1, vd:10, va:150, vk2:3, iod:6, vb12:0.2, vb9:22, o3:8 },
-        "可可天然含有鎂與鐵。",
-        [{ label:"半個 (30g)", g:30 }, { label:"1個 (60g)", g:60 }]),
-      mkFood("blinis", "迷你法式薄餅", "Labeyrie Blinis Cocktails (24片)", "staples", "g",
-        { ca:55, mg:15, fe:1.1, zn:0.6, vc:0, pro:7.2, fib:1.8, vd:12, va:35, vk2:1, iod:8, vb12:0.35, vb9:22, o3:180 },
-        "每片約 7g，含菜籽油 Omega-3，適合當點心。",
-        [{ label:"1片 (7g)", g:7 }, { label:"2片 (14g)", g:14 }, { label:"3片 (21g)", g:21 }, { label:"5片 (35g)", g:35 }]),
-      mkFood("honey", "蜂蜜", "Miel", "staples", "g",
-        { ca:6, mg:2, fe:0.4, zn:0.2, vc:0.5, pro:0.4, fib:0.2, vd:0, va:0, vk2:0, iod:0.5, vb12:0, vb9:2, o3:0 },
-        "適量塗抹酸種麵包或拌優格。",
-        [{ label:"半茶匙 (5g)", g:5 }, { label:"1茶匙 (10g)", g:10 }]),
-
-      // === 蔬菜藻類 (veggies) ===
-      mkFood("corn_geant", "玉米粒（Géant Vert 無加糖瀝乾）", "Maïs Géant Vert sans sucres ajoutés", "veggies", "g",
+      // === 蔬菜與菇類 (veggies) ===
+      mkFood("corn_geant", "Géant Vert 無加糖甜玉米粒（瀝乾）", "Maïs doux Géant Vert (égoutté)", "veggies", "g",
         { ca:3, mg:22, fe:0.5, zn:0.5, vc:5, pro:2.9, fib:3.8, vd:0, va:10, vk2:0, iod:1, vb12:0, vb9:35, o3:0 },
         "法國 100% 農作無加糖甜玉米粒，膳食纖維與葉酸穩定。",
-        [{ label:"2湯匙 (30g)", g:30 }, { label:"半碗 (70g)", g:70 }, { label:"1小罐 (140g)", g:140 }]),
-      mkFood("pak_choi", "青江菜（熟）", "Pak choi cuit", "veggies", "g",
-        { ca:105, mg:18, fe:1.1, zn:0.2, vc:32, pro:1.6, fib:1.8, vd:0, va:220, vk2:0, iod:2, vb12:0, vb9:45, o3:0 },
-        "低草酸高吸收率補鈣蔬菜，並富含維他命 C。",
-        [{ label:"1/4碗 (45g)", g:45 }, { label:"半飯碗 (85g)", g:85 }]),
-      mkFood("broccoli", "綠花椰菜（蒸／快炒）", "Brocoli cuit", "veggies", "g",
-        { ca:40, mg:21, fe:0.7, zn:0.4, vc:65, pro:2.8, fib:3.3, vd:0, va:75, vk2:0, iod:2, vb12:0, vb9:108, o3:0 },
-        "清蒸 3–4 分鐘最能保留維他命 C 與葉酸。",
-        [{ label:"2-3朵 (40g)", g:40 }, { label:"半碗 (75g)", g:75 }]),
-      mkFood("cauliflower", "白花椰菜（熟）", "Chou-fleur cuit", "veggies", "g",
-        { ca:16, mg:10, fe:0.3, zn:0.2, vc:44, pro:1.8, fib:2.3, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:44, o3:0 },
-        "質地細軟，清蒸壓泥或焗烤幼兒超喜歡。",
-        [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (75g)", g:75 }]),
-      mkFood("spinach", "水煮菠菜（瀝乾）", "Épinards cuits", "veggies", "g",
-        { ca:7, mg:87, fe:3.2, zn:0.8, vc:10, pro:3.0, fib:2.4, vd:0, va:520, vk2:0, iod:3, vb12:0, vb9:146, o3:0 },
-        "鈣質已按草酸影響採約 5% 有效吸收率折算；鎂、鐵、葉酸極高。",
-        [{ label:"1/4碗 (50g)", g:50 }, { label:"半碗 (95g)", g:95 }]),
-      mkFood("bell_pepper", "黃／紅甜椒", "Poivron jaune / rouge", "veggies", "g",
-        { ca:7, mg:12, fe:0.4, zn:0.2, vc:150, pro:1.0, fib:2.1, vd:0, va:155, vk2:0, iod:1, vb12:0, vb9:46, o3:0 },
-        "蔬菜維他命 C 冠軍，快炒肉絲鐵吸收大加成。",
-        [{ label:"幾條 (30g)", g:30 }, { label:"半顆 (60g)", g:60 }]),
-      mkFood("haricots_verts", "四季豆（熟）", "Haricots verts cuits", "veggies", "g",
+        [{ label:"2湯匙 (30g)", g:30 }, { label:"半碗 (60g)", g:60 }, { label:"1小罐瀝乾 (140g)", g:140 }]),
+      mkFood("haricots_verts", "煮熟四季豆", "Haricots verts cuits", "veggies", "g",
         { ca:44, mg:18, fe:0.7, zn:0.25, vc:9.7, pro:1.9, fib:3.2, vd:0, va:35, vk2:0, iod:2, vb12:0, vb9:33, o3:20 },
         "低草酸高纖家常配菜。",
         [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (75g)", g:75 }]),
-      mkFood("petits_pois", "青豆仁（熟）", "Petits pois cuits", "veggies", "g",
+      mkFood("petits_pois", "煮熟青豆仁", "Petits pois cuits", "veggies", "g",
         { ca:27, mg:39, fe:1.5, zn:1.2, vc:14.2, pro:5.4, fib:5.5, vd:0, va:40, vk2:0, iod:2, vb12:0, vb9:63, o3:25 },
         "蛋白質、纖維、鎂、鋅與葉酸都比一般葉菜高。",
         [{ label:"2湯匙 (30g)", g:30 }, { label:"半碗 (80g)", g:80 }]),
-      mkFood("carrots", "煮熟紅蘿蔔", "Carottes cuites", "veggies", "g",
+      mkFood("broccoli", "煮熟綠花椰菜", "Brocoli cuit", "veggies", "g",
+        { ca:40, mg:21, fe:0.7, zn:0.4, vc:65, pro:2.8, fib:3.3, vd:0, va:75, vk2:0, iod:2, vb12:0, vb9:108, o3:0 },
+        "清蒸 3–4 分鐘最能保留維他命 C 與葉酸。",
+        [{ label:"2-3朵 (40g)", g:40 }, { label:"半碗 (75g)", g:75 }]),
+      mkFood("spinach", "煮熟菠菜", "Épinards cuits", "veggies", "g",
+        { ca:7, mg:87, fe:3.2, zn:0.8, vc:10, pro:3.0, fib:2.4, vd:0, va:520, vk2:0, iod:3, vb12:0, vb9:146, o3:0 },
+        "鈣質已按草酸影響採約 5% 有效吸收率折算；鎂、鐵、葉酸極高。",
+        [{ label:"1/4碗 (50g)", g:50 }, { label:"半碗 (95g)", g:95 }]),
+      mkFood("carrots", "煮熟紅蘿蔔", "Carotte cuite", "veggies", "g",
         { ca:30, mg:10, fe:0.34, zn:0.2, vc:3.6, pro:0.8, fib:3.0, vd:0, va:852, vk2:0, iod:2, vb12:0, vb9:14, o3:5 },
         "煮熟後 β-胡蘿蔔素（安全植物性 A）吸收率更高。",
         [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (75g)", g:75 }]),
@@ -1804,52 +1689,24 @@
         { ca:48, mg:15, fe:0.2, zn:0.2, vc:24, pro:1.3, fib:2.3, vd:0, va:4, vk2:0, iod:2, vb12:0, vb9:30, o3:25 },
         "十字花科低草酸蔬菜，煮湯連湯喝留住葉酸與 C。",
         [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (80g)", g:80 }]),
-      mkFood("seaweed", "乾紫菜／海帶芽", "Algues nori / wakamé", "veggies", "g",
-        { ca:280, mg:300, fe:18.0, zn:3.5, vc:15, pro:30.0, fib:35.0, vd:0, va:260, vk2:0, iod:2500, vb12:5.0, vb9:140, o3:0 },
-        "一小撮 3g 就能補進約 75µg 天然碘。",
-        [{ label:"1小撮 (3g)", g:3 }, { label:"5g", g:5 }]),
-      mkFood("parsley", "新鮮巴西里", "Persil frais", "veggies", "g",
-        { ca:138, mg:50, fe:6.2, zn:1.1, vc:150, pro:3.0, fib:3.3, vd:0, va:420, vk2:0, iod:2, vb12:0, vb9:152, o3:0 },
-        "起鍋後撒一小撮，無痛多補維他命 C 與葉酸。",
-        [{ label:"1小撮 (3g)", g:3 }, { label:"5g", g:5 }]),
-      mkFood("amaranth", "紅莧菜（熟）", "Amarante rouge cuite", "veggies", "g",
-        { ca:150, mg:55, fe:6.5, zn:0.8, vc:25, pro:2.1, fib:2.2, vd:0, va:290, vk2:0, iod:2, vb12:0, vb9:57, o3:0 },
-        "葉菜界補鐵補鈣高手，口感滑順。",
-        [{ label:"1/4碗 (45g)", g:45 }, { label:"半碗 (85g)", g:85 }]),
-      mkFood("brussels", "抱子甘藍（熟）", "Choux de Bruxelles cuits", "veggies", "g",
-        { ca:36, mg:20, fe:1.2, zn:0.3, vc:62, pro:2.6, fib:2.6, vd:0, va:38, vk2:0, iod:2, vb12:0, vb9:60, o3:0 },
-        "對半切拌橄欖油烘烤，甘甜不苦又高 C。",
-        [{ label:"3顆 (50g)", g:50 }, { label:"5顆 (85g)", g:85 }]),
 
       // === 水果 (fruits) ===
       mkFood("avocado", "酪梨", "Avocat", "fruits", "g",
         { ca:12, mg:29, fe:0.55, zn:0.64, vc:10, pro:2.0, fib:6.7, vd:0, va:7, vk2:0, iod:1, vb12:0, vb9:81, o3:0 },
-        "富含葉酸 B9、膳食纖維與鎂，並含好油脂助脂溶性維生素 A/D/K2 吸收；其維生素 K 為 K1 非 K2，少量植物性 Omega-3 為 ALA 非 DHA/EPA。",
-        [{ label:"1湯匙壓泥 (20g)", g:20 }, { label:"1/4顆小酪梨 (35g)", g:35 }, { label:"半顆小酪梨 (65g)", g:65 }, { label:"半顆中型酪梨 (80g)", g:80 }]),
-      mkFood("clementine", "克萊門氏小橘", "Clémentine", "fruits", "g",
+        "富含葉酸 B9、膳食纖維與鎂，並含好油脂助脂溶性維生素 A/D/K2 吸收。",
+        [{ label:"1湯匙壓泥 (20g)", g:20 }, { label:"1/4顆 (40g)", g:40 }, { label:"半顆 (80g)", g:80 }]),
+      mkFood("clementine", "小柑橘／橘子", "Clémentine", "fruits", "g",
         { ca:30, mg:10, fe:0.1, zn:0.1, vc:45, pro:0.8, fib:1.7, vd:0, va:15, vk2:0, iod:1, vb12:0, vb9:24, o3:0 },
         "飯後 1–2 顆，完美助攻正餐鐵質吸收。",
         [{ label:"1小顆 (55g)", g:55 }, { label:"2小顆 (110g)", g:110 }]),
-      mkFood("orange", "柳橙", "Orange", "fruits", "g",
-        { ca:40, mg:10, fe:0.1, zn:0.1, vc:53, pro:0.9, fib:2.4, vd:0, va:11, vk2:0, iod:1, vb12:0, vb9:30, o3:0 },
-        "直接吃果肉瓣保留纖維與維他命 C。",
-        [{ label:"半顆 (65g)", g:65 }, { label:"1顆 (130g)", g:130 }]),
-      mkFood("kiwi_gold", "黃金奇異果", "Kiwi jaune", "fruits", "g",
-        { ca:17, mg:12, fe:0.2, zn:0.1, vc:152, pro:1.0, fib:1.4, vd:0, va:4, vk2:0, iod:1, vb12:0, vb9:31, o3:0 },
-        "半顆即達整日維他命 C 建議量。",
-        [{ label:"半顆 (40g)", g:40 }, { label:"1顆 (80g)", g:80 }]),
-      mkFood("kiwi_green", "綠奇異果", "Kiwi vert", "fruits", "g",
+      mkFood("kiwi", "奇異果", "Kiwi", "fruits", "g",
         { ca:34, mg:17, fe:0.3, zn:0.1, vc:85, pro:1.1, fib:3.0, vd:0, va:4, vk2:0, iod:1, vb12:0, vb9:25, o3:0 },
-        "高纖助排便，維他命 C 也極豐富。",
+        "高纖助排便，維他命 C 豐富。",
         [{ label:"半顆 (35g)", g:35 }, { label:"1顆 (70g)", g:70 }]),
-      mkFood("strawberry", "草莓", "Fraise", "fruits", "g",
+      mkFood("strawberry", "草莓", "Fraises", "fruits", "g",
         { ca:16, mg:13, fe:0.4, zn:0.1, vc:60, pro:0.7, fib:2.0, vd:0, va:1, vk2:0, iod:1, vb12:0, vb9:24, o3:0 },
         "幼兒最愛的高維他命 C 莓果。",
         [{ label:"3-4顆 (50g)", g:50 }, { label:"5-6顆 (85g)", g:85 }]),
-      mkFood("guava", "芭樂", "Goyave", "fruits", "g",
-        { ca:18, mg:22, fe:0.3, zn:0.2, vc:200, pro:2.5, fib:5.4, vd:0, va:31, vk2:0, iod:1, vb12:0, vb9:49, o3:0 },
-        "水果界維他命 C 之王，去籽切薄片食用。",
-        [{ label:"幾片 (40g)", g:40 }, { label:"半顆 (80g)", g:80 }]),
       mkFood("blueberry", "藍莓", "Myrtilles", "fruits", "g",
         { ca:6, mg:6, fe:0.3, zn:0.2, vc:10, pro:0.7, fib:2.4, vd:0, va:3, vk2:0, iod:1, vb12:0, vb9:6, o3:0 },
         "富含花青素與纖維，免切直接抓食。",
@@ -1858,26 +1715,74 @@
         { ca:25, mg:22, fe:0.7, zn:0.4, vc:26, pro:1.2, fib:6.5, vd:0, va:2, vk2:0, iod:1, vb12:0, vb9:21, o3:0 },
         "莓果界膳食纖維冠軍，同時補 C 與鎂。",
         [{ label:"一小把 (40g)", g:40 }, { label:"半碗 (70g)", g:70 }]),
-      mkFood("cassis", "黑醋栗", "Cassis", "fruits", "g",
-        { ca:55, mg:24, fe:1.5, zn:0.3, vc:185, pro:1.4, fib:6.8, vd:0, va:12, vk2:0, iod:1, vb12:0, vb9:18, o3:0 },
-        "超級莓果，可拌無糖優格。",
-        [{ label:"一小把 (30g)", g:30 }, { label:"50g", g:50 }]),
-      mkFood("papaya", "木瓜", "Papaye", "fruits", "g",
-        { ca:20, mg:21, fe:0.3, zn:0.1, vc:61, pro:0.5, fib:1.7, vd:0, va:47, vk2:0, iod:1, vb12:0, vb9:37, o3:0 },
-        "質地軟綿好吞嚥，含天然消化酵素。",
-        [{ label:"小碗 (60g)", g:60 }, { label:"100g", g:100 }]),
-      mkFood("mango", "芒果", "Mangue", "fruits", "g",
-        { ca:11, mg:10, fe:0.2, zn:0.1, vc:36, pro:0.8, fib:1.6, vd:0, va:54, vk2:0, iod:1, vb12:0, vb9:43, o3:0 },
-        "維他命 C 與 β-胡蘿蔔素兼備。",
-        [{ label:"半碗 (60g)", g:60 }, { label:"100g", g:100 }]),
+      mkFood("banana", "香蕉", "Banane", "fruits", "g",
+        { ca:5, mg:27, fe:0.26, zn:0.15, vc:8.7, pro:1.1, fib:2.6, vd:0, va:3, vk2:0, iod:1, vb12:0, vb9:20, o3:0 },
+        "含鎂與天然能量，點心好搭檔。",
+        [{ label:"半根 (50g)", g:50 }, { label:"1根小 (100g)", g:100 }]),
       mkFood("apple", "蘋果", "Pomme", "fruits", "g",
         { ca:6, mg:5, fe:0.1, zn:0.04, vc:5, pro:0.3, fib:2.4, vd:0, va:3, vk2:0, iod:1, vb12:0, vb9:3, o3:0 },
-        "水溶性果膠助排便，但維他命 C 較低，建議與小橘子輪替。",
-        [{ label:"半顆 (60g)", g:60 }, { label:"1小顆 (120g)", g:120 }])
+        "水溶性果膠助排便，建議與小橘子輪替。",
+        [{ label:"半顆 (60g)", g:60 }, { label:"1小顆 (120g)", g:120 }]),
+
+      // === 主食與烘焙 (staples) ===
+      mkFood("white_rice", "煮好的白飯", "Riz blanc cuit", "staples", "g",
+        { ca:5, mg:12, fe:0.2, zn:0.5, vc:0, pro:2.7, fib:0.4, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:3, o3:0 },
+        "基礎能量來源，可混藜麥增加鎂與纖維。",
+        [{ label:"半碗 (80g)", g:80 }, { label:"七分滿 (120g)", g:120 }]),
+      mkFood("coquillettes", "煮好的 Barilla 通心粉", "Coquillettes Barilla cuites", "staples", "g",
+        { ca:8, mg:18, fe:0.6, zn:0.5, vc:0, pro:4.8, fib:1.4, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:7, o3:0 },
+        "杜蘭小麥通心粉，適合拌奶油與起司。",
+        [{ label:"半碗 (80g)", g:80 }, { label:"兒童一盤 (120g)", g:120 }]),
+      mkFood("tagliatelles_cooked", "義大利生鮮雞蛋寬麵（煮熟瀝乾）", "Tagliatelles fraîches aux œufs cuites égouttées", "staples", "g",
+        { ca:16, mg:19, fe:0.66, zn:0.58, vc:0, pro:5.6, fib:1.2, vd:4.2, va:8.8, vk2:0.4, iod:2.4, vb12:0.05, vb9:9.8, o3:0 },
+        "依每 1g 煮熟瀝乾估算基準換算（每 100g）。",
+        [{ label:"50g", g:50 }, { label:"80g", g:80 }, { label:"100g", g:100 }, { label:"120g", g:120 }]),
+      mkFood("tagliatelles_raw", "義大利生鮮雞蛋寬麵（生重 1球=36g）", "Tagliatelles fraîches aux œufs crues", "staples", "g",
+        { ca:27.8, mg:36.1, fe:1.39, zn:1.11, vc:0, pro:10.0, fib:2.22, vd:8.33, va:16.7, vk2:0.83, iod:5.56, vb12:0.11, vb9:18.1, o3:0 },
+        "1球生麵 36g 基準：鈣10mg、鎂13mg、鐵0.5mg、鋅0.4mg、蛋白3.6g、纖0.8g、D 3IU、A 6µg、K2 0.3µg、碘2µg、B12 0.04µg、葉酸6.5µg。",
+        [{ label:"半球生麵 (18g)", g:18 }, { label:"1球生麵 (36g)", g:36 }, { label:"1.5球生麵 (54g)", g:54 }, { label:"2球生麵 (72g)", g:72 }]),
+      mkFood("potato", "煮好的馬鈴薯", "Pomme de terre cuite", "staples", "g",
+        { ca:5, mg:22, fe:0.3, zn:0.3, vc:13, pro:2.0, fib:1.8, vd:0, va:0, vk2:0, iod:1, vb12:0, vb9:15, o3:0 },
+        "澱粉能保護維他命 C 減少加熱流失。",
+        [{ label:"半顆 (80g)", g:80 }, { label:"1顆中型 (150g)", g:150 }]),
+      mkFood("sweet_potato", "煮好的地瓜", "Patate douce cuite", "staples", "g",
+        { ca:27, mg:18, fe:0.6, zn:0.2, vc:16, pro:1.6, fib:3.0, vd:0, va:787, vk2:0, iod:2, vb12:0, vb9:11, o3:0 },
+        "β-胡蘿蔔素（安全植物性維他命 A 前驅物）與纖維豐富。",
+        [{ label:"半條 (80g)", g:80 }, { label:"1條小 (150g)", g:150 }]),
+      mkFood("quinoa", "煮熟的藜麥", "Quinoa cuit", "staples", "g",
+        { ca:17, mg:64, fe:1.5, zn:1.1, vc:0, pro:4.4, fib:2.8, vd:0, va:1, vk2:0, iod:2, vb12:0, vb9:42, o3:30 },
+        "完全蛋白全穀物，補鎂與葉酸極佳。",
+        [{ label:"2湯匙 (30g)", g:30 }, { label:"半碗 (85g)", g:85 }]),
+      mkFood("couscous", "煮熟的北非小米", "Couscous / Semoule cuit", "staples", "g",
+        { ca:8, mg:8, fe:0.4, zn:0.3, vc:0, pro:3.8, fib:1.4, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:15, o3:5 },
+        "顆粒細軟好消化，適合搭配燉蔬菜與豆類。",
+        [{ label:"3湯匙 (45g)", g:45 }, { label:"半碗 (80g)", g:80 }]),
+      mkFood("pain_levain", "天然酵母酸種麵包", "Pain au levain", "staples", "g",
+        { ca:20, mg:32, fe:1.5, zn:1.0, vc:0, pro:8.5, fib:3.5, vd:0, va:0, vk2:0, iod:2, vb12:0, vb9:28, o3:0 },
+        "天然發酵分解植酸，讓鐵、鋅、鎂更好吸收。",
+        [{ label:"1小片 (25g)", g:25 }, { label:"1大片 (40g)", g:40 }]),
+      mkFood("croissant", "可頌", "Croissant", "staples", "g",
+        { ca:35, mg:20, fe:1.2, zn:0.7, vc:0, pro:8.2, fib:2.4, vd:12, va:180, vk2:4, iod:6, vb12:0.2, vb9:25, o3:10 },
+        "Maxence 最愛的法式可頌！純奶油製作含天然維他命 A。",
+        [{ label:"半個 (25g)", g:25 }, { label:"1個 (50g)", g:50 }]),
+      mkFood("pain_chocolat", "巧克力可頌", "Pain au chocolat", "staples", "g",
+        { ca:38, mg:38, fe:2.1, zn:0.9, vc:0, pro:7.8, fib:3.1, vd:10, va:150, vk2:3, iod:6, vb12:0.2, vb9:22, o3:8 },
+        "可可天然含有鎂與鐵。",
+        [{ label:"半個 (30g)", g:30 }, { label:"1個 (60g)", g:60 }]),
+
+      // === 油脂與調味 (fats) ===
+      mkFood("butter", "奶油（無鹽／微鹽）", "Beurre doux / demi-sel", "fats", "g",
+        { ca:15, mg:2, fe:0.1, zn:0.1, vc:0, pro:0.7, fib:0, vd:44, va:700, vk2:15, iod:3, vb12:0.2, vb9:3, o3:30 },
+        "草飼乳脂含維他命 A 與少量 K2，幫助脂溶性維生素吸收。",
+        [{ label:"薄抹 (7g)", g:7 }, { label:"1小塊 (10g)", g:10 }]),
+      mkFood("honey", "蜂蜜", "Miel", "fats", "g",
+        { ca:6, mg:2, fe:0.4, zn:0.2, vc:0.5, pro:0.4, fib:0.2, vd:0, va:0, vk2:0, iod:0.5, vb12:0, vb9:2, o3:0 },
+        "適量塗抹酸種麵包或拌優格。",
+        [{ label:"半茶匙 (5g)", g:5 }, { label:"1茶匙 (10g)", g:10 }])
     ];
 
     // ========================================================
-    // 3. 狀態與儲存鍵（優先使用 maxence_nutrition_tracker_v1 並相容舊版）
+    // 3. 狀態與儲存鍵（維持 maxence_nutrition_tracker_v1 相容）
     // ========================================================
     const PRIMARY_KEY = "maxence_nutrition_tracker_v1";
     const SYNC_KEY = "maxence_nutrition_sync_v1";
@@ -1891,15 +1796,15 @@
       updatedAt: 0,
       syncUrl: "",
       syncPin: "",
-      syncStatus: "local", // local | syncing | synced | error
+      syncStatus: "local",
       lastSyncTime: "",
       // UI 狀態
       activeMeal: "早餐",
       editingEntryUid: null,
       activeCat: "all",
-      selectedFoodId: "milk",
-      selectedAmt: 150,
-      selectedLabel: "小杯 (150ml)",
+      selectedFoodId: "imei_sesame_fish",
+      selectedAmt: 10,
+      selectedLabel: "1小撮 (10g)",
       editingCustomId: null,
       customOpenedFromMeal: null,
       pendingImportData: null,
@@ -1930,16 +1835,16 @@
         mg: Number(o.mg) || 0,
         fe: Number(o.fe) || 0,
         zn: Number(o.zn) || 0,
-        vc: Number(o.vc != null ? o.vc : o.vitc) || 0,
-        pro: Number(o.pro) || 0,
-        fib: Number(o.fib) || 0,
-        vd: Number(o.vd) || 0,
-        va: Number(o.va) || 0,
-        vk2: Number(o.vk2) || 0,
-        iod: Number(o.iod) || 0,
-        vb12: Number(o.vb12) || 0,
-        vb9: Number(o.vb9) || 0,
-        o3: Number(o.o3) || 0
+        vc: Number(o.vc != null ? o.vc : (o.vitC != null ? o.vitC : o.vitc)) || 0,
+        pro: Number(o.pro != null ? o.pro : o.protein) || 0,
+        fib: Number(o.fib != null ? o.fib : o.fiber) || 0,
+        vd: Number(o.vd != null ? o.vd : o.vitD) || 0,
+        va: Number(o.va != null ? o.va : o.vitA) || 0,
+        vk2: Number(o.vk2 != null ? o.vk2 : o.vitK2) || 0,
+        iod: Number(o.iod != null ? o.iod : o.iodine) || 0,
+        vb12: Number(o.vb12 != null ? o.vb12 : o.b12) || 0,
+        vb9: Number(o.vb9 != null ? o.vb9 : o.folate) || 0,
+        o3: Number(o.o3 != null ? o.o3 : o.omega3) || 0
       };
     }
 
@@ -1981,14 +1886,10 @@
       return food.fr ? `${food.name}｜${food.fr}` : food.name;
     }
 
-    // 依計量基準計算營養素
     function calcMacros(food, amt) {
       const amount = Number(amt) || 0;
       const p = normPer100(food.per100);
-      let factor = amount / 100; // 預設每 100g / 每 100ml / 每 100 滴換算
-      if (food.basis === "1serving") {
-        factor = amount; // per100 儲存的就是每 1 份
-      }
+      const factor = food.basis === "1serving" ? amount : amount / 100;
       const res = {};
       NUTRIENTS.forEach((n) => {
         const val = p[n.key] * factor;
@@ -2016,9 +1917,8 @@
 
     function ensureDay(dateStr) {
       if (!state.logs[dateStr]) {
-        state.logs[dateStr] = { "早餐": [], "午餐": [], "點心": [], "晚餐": [] };
+        state.logs[dateStr] = { "早餐": [], "午餐": [], "晚餐": [], "點心": [] };
       } else {
-        // 兼容舊版「點心時間」鍵名
         if (Array.isArray(state.logs[dateStr]["點心時間"]) && !Array.isArray(state.logs[dateStr]["點心"])) {
           state.logs[dateStr]["點心"] = state.logs[dateStr]["點心時間"];
         }
@@ -2043,12 +1943,12 @@
     }
 
     function loadAll() {
-      // 1. 檢查 URL hash (#sync=...&pin=...) 或 query string (?sync=...&pin=...)
+      // 1. 檢查 URL 參數 (?gas=...&pin=... 或 #sync=...&pin=...)
       try {
         const hashStr = window.location.hash ? window.location.hash.slice(1) : "";
         const hParams = new URLSearchParams(hashStr);
         const qParams = new URLSearchParams(window.location.search);
-        const sUrl = hParams.get("sync") || hParams.get("syncUrl") || qParams.get("sync") || qParams.get("syncUrl");
+        const sUrl = hParams.get("sync") || hParams.get("gas") || qParams.get("gas") || qParams.get("sync");
         const sPin = hParams.get("pin") || qParams.get("pin");
         if (sUrl) {
           safeSet(SYNC_KEY, JSON.stringify({ url: sUrl.trim(), pin: (sPin || "").trim() }));
@@ -2058,39 +1958,21 @@
       } catch (e) {}
 
       // 2. 讀取雲端設定
-      const syncObj = safeParse(safeGet(SYNC_KEY), null) || safeParse(safeGet("maxence_nutrition_v2_sync"), null);
+      const syncObj = safeParse(safeGet(SYNC_KEY), null);
       if (syncObj && syncObj.url) {
         state.syncUrl = syncObj.url.trim();
         state.syncPin = (syncObj.pin || "").trim();
-      } else {
-        state.syncUrl = (safeGet("maxence_growth_sync_url_v3") || "").trim();
-        state.syncPin = (safeGet("maxence_growth_sync_pin_v3") || "").trim();
       }
 
-      // 3. 讀取主要資料（maxence_nutrition_tracker_v1）
+      // 3. 讀取主要資料
       const mainData = safeParse(safeGet(PRIMARY_KEY), null);
       if (mainData && typeof mainData === "object") {
         state.logs = mainData.logs || {};
         state.customFoods = Array.isArray(mainData.customFoods) ? mainData.customFoods : [];
-        state.preset = mainData.preset || "TW";
+        state.preset = mainData.targetPreset || mainData.preset || "TW";
         const base = STANDARDS[state.preset] || STANDARDS.TW;
         state.targets = { ...base, ...(mainData.targets || {}) };
         state.updatedAt = Number(mainData.updatedAt) || 0;
-      } else {
-        // 平滑相容讀取舊版備份鍵
-        const oldLogs = safeParse(safeGet("maxence_nutrition_v2_logs"), null) || safeParse(safeGet("maxence_growth_logs_v3"), null);
-        const oldFoods = safeParse(safeGet("maxence_nutrition_v2_foods"), null) || safeParse(safeGet("maxence_growth_custom_v3"), null);
-        const oldSet = safeParse(safeGet("maxence_nutrition_v2_settings"), null) || safeParse(safeGet("maxence_growth_settings_v3"), null);
-        if (oldLogs) state.logs = oldLogs;
-        if (Array.isArray(oldFoods)) state.customFoods = oldFoods;
-        if (oldSet) {
-          state.preset = oldSet.standard || oldSet.preset || "TW";
-          const base = STANDARDS[state.preset] || STANDARDS.TW;
-          const t = { ...(oldSet.targets || {}) };
-          if (t.vitc != null && t.vc == null) t.vc = t.vitc;
-          state.targets = { ...base, ...t };
-          state.updatedAt = Number(oldSet.updatedAt) || 0;
-        }
       }
     }
 
@@ -2101,6 +1983,7 @@
         customFoods: state.customFoods,
         targets: state.targets,
         preset: state.preset,
+        targetPreset: state.preset,
         updatedAt: state.updatedAt
       };
       safeSet(PRIMARY_KEY, JSON.stringify(payload));
@@ -2181,9 +2064,8 @@
         const localCount = countLogs(state.logs);
         if (opts.forceOverwrite || localCount === 0 || cTime >= state.updatedAt) {
           if (c.logs && typeof c.logs === "object") state.logs = c.logs;
-          else if (c.records && typeof c.records === "object") state.logs = c.records;
           if (Array.isArray(c.customFoods)) state.customFoods = c.customFoods;
-          if (c.preset || c.standard) state.preset = c.preset || c.standard;
+          if (c.targetPreset || c.preset) state.preset = c.targetPreset || c.preset;
           if (c.targets && typeof c.targets === "object") {
             const base = STANDARDS[state.preset] || STANDARDS.TW;
             state.targets = { ...base, ...c.targets };
@@ -2214,11 +2096,9 @@
           pin: state.syncPin,
           data: {
             logs: state.logs,
-            records: state.logs,
             customFoods: state.customFoods,
             targets: state.targets,
-            preset: state.preset,
-            standard: state.preset,
+            targetPreset: state.preset,
             updatedAt: state.updatedAt || Date.now()
           }
         });
@@ -2286,7 +2166,7 @@
       const creds = readSyncForm();
       if (!creds) return;
       const base = window.location.origin + window.location.pathname;
-      const share = `${base}#sync=${encodeURIComponent(creds.url)}&pin=${encodeURIComponent(creds.pin)}`;
+      const share = `${base}?gas=${encodeURIComponent(creds.url)}&pin=${encodeURIComponent(creds.pin)}`;
       copyText(share, "🔗 已複製一鍵同步連結！傳給家人點開即可自動綁定");
     }
     function disconnectCloudSync() {
@@ -2334,7 +2214,6 @@
       const allEntries = MEALS.reduce((acc, m) => acc.concat(day[m.id] || []), []);
       const totals = sumMacros(allEntries);
 
-      // 每日智慧提醒
       const alerts = [];
       if (totals.va > 900) {
         alerts.push(`<div class="banner banner-red">⚠️ 今日維他命 A 已累積 <b>${totals.va} µg</b>（超過 4 歲安全上限 900 µg），有喝魚油的日子請避開內臟類。</div>`);
@@ -2374,7 +2253,7 @@
               <div>${sub}</div>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width:${w}%; background:${isVaWarn ? "#b42d37" : isDone ? "#2f6241" : n.color};"></div>
+              <div class="progress-fill" style="width:${w}%; background:${isVaWarn ? "#b42d37" : isDone ? "#2f5d42" : n.color};"></div>
             </div>
           </div>
         `;
@@ -2413,7 +2292,7 @@
                   <span class="food-log-title">${escapeHtml(foodDisplayName(f))}</span>
                   <span class="portion-pill">${escapeHtml(label)}</span>
                 </button>
-                <button type="button" class="btn-del-entry" onclick="deleteEntry('${m.id}', '${e.uid}')" aria-label="刪除">×</button>
+                <button type="button" class="btn-del-entry" onclick="deleteEntry('${m.id}', '${e.uid}')" aria-label="刪除">✕</button>
               </div>
             `;
           }).join("");
@@ -2533,7 +2412,7 @@
         clearTimeout(window._clrTimer);
         window._clrTimer = setTimeout(resetClearBtn, 3200);
       } else {
-        state.logs[state.date] = { "早餐": [], "午餐": [], "點心": [], "晚餐": [] };
+        state.logs[state.date] = { "早餐": [], "午餐": [], "晚餐": [], "點心": [] };
         saveAll(true);
         resetClearBtn();
         renderApp();
@@ -2570,10 +2449,10 @@
     function exportBackupJSON() {
       const obj = {
         app: "Maxence Growth Nutrition Tracker",
-        version: "4.0",
+        version: "4.1",
         exportedAt: new Date().toISOString(),
         updatedAt: state.updatedAt || Date.now(),
-        preset: state.preset,
+        targetPreset: state.preset,
         targets: state.targets,
         customFoods: state.customFoods,
         logs: state.logs
@@ -2600,7 +2479,7 @@
           logs,
           customFoods: Array.isArray(parsed.customFoods) ? parsed.customFoods : [],
           targets: parsed.targets || null,
-          preset: parsed.preset || parsed.standard || null
+          preset: parsed.targetPreset || parsed.preset || null
         };
         const cLogs = countLogs(logs);
         const cCustom = state.pendingImportData.customFoods.length;
@@ -2667,7 +2546,7 @@
         }
       });
       const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-      downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), `maxence-nutrition-${getToday()}.csv`);
+      downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), `maxence-nutrition-export-${getToday()}.csv`);
       toast("📊 已匯出 Excel (.csv) 報表");
     }
 
@@ -2734,7 +2613,11 @@
       const box = document.getElementById("food-list-box");
       const list = getAllFoods().filter((f) => {
         const matchCat = state.activeCat === "all" || (state.activeCat === "custom" ? f.isCustom : f.cat === state.activeCat);
-        const matchQ = !q || f.name.toLowerCase().includes(q) || (f.fr || "").toLowerCase().includes(q) || (f.hint || "").toLowerCase().includes(q);
+        const matchQ = !q
+          || f.name.toLowerCase().includes(q)
+          || (f.fr || "").toLowerCase().includes(q)
+          || (f.hint || "").toLowerCase().includes(q)
+          || (f.keywords || "").toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
@@ -2765,7 +2648,7 @@
         } else {
           const baseLbl = f.basis === "1serving" ? "每1份" : f.unit === "滴" ? "每1滴" : `每100${f.unit}`;
           const sc = f.unit === "滴" ? 0.01 : 1;
-          sub = `${baseLbl}：蛋白${+(p.pro * sc).toFixed(1)}g · 鈣${Math.round(p.ca * sc)} · 鎂${Math.round(p.mg * sc)} · 鐵${+(p.fe * sc).toFixed(1)} · 鋅${+(p.zn * sc).toFixed(1)} · C${Math.round(p.vc * sc)}`;
+          sub = `${baseLbl}：鈣${Math.round(p.ca * sc)} · 蛋白${+(p.pro * sc).toFixed(1)}g · 鐵${+(p.fe * sc).toFixed(1)} · 鋅${+(p.zn * sc).toFixed(1)} · ω3 ${Math.round(p.o3 * sc)}`;
         }
 
         const customActs = f.isCustom
@@ -2791,9 +2674,12 @@
     function selectFoodInPicker(foodId, overrideAmt, overrideLabel) {
       const f = findFoodById(foodId);
       state.selectedFoodId = f.id;
-      const firstPreset = (f.presets && f.presets[0]) || { label: `${f.defaultAmt || (f.unit === "滴" ? 1 : 50)}${f.unit}`, g: f.defaultAmt || (f.unit === "滴" ? 1 : 50) };
-      state.selectedAmt = overrideAmt != null ? Number(overrideAmt) : firstPreset.g;
-      state.selectedLabel = overrideLabel || firstPreset.label;
+      const defaultPreset = (f.presets && f.presets.find((p) => p.g === 10) && f.id === "imei_sesame_fish")
+        ? f.presets.find((p) => p.g === 10)
+        : ((f.presets && f.presets[0]) || { label: `${f.defaultAmt || (f.unit === "滴" ? 1 : 50)}${f.unit}`, g: f.defaultAmt || (f.unit === "滴" ? 1 : 50) });
+
+      state.selectedAmt = overrideAmt != null ? Number(overrideAmt) : defaultPreset.g;
+      state.selectedLabel = overrideLabel || defaultPreset.label;
 
       document.getElementById("portion-food-name").textContent = foodDisplayName(f);
       document.getElementById("portion-food-hint").textContent = f.hint || "";
@@ -2824,7 +2710,7 @@
       renderPreview(f);
     }
 
-    // 精準份量調整：絕對不包含 +50ml / +50g
+    // 精準份量調整：只保留 -10、-5、數字輸入框、+5、+10（絕無 -50 / +50ml / +50g）
     function renderStepper(unit) {
       const row = document.getElementById("stepper-row");
       const u = unit || "g";
@@ -2849,14 +2735,14 @@
         `;
       } else {
         row.innerHTML = `
-          <button type="button" class="step-btn" onclick="nudgeAmt(-10)">-10${u}</button>
-          <button type="button" class="step-btn" onclick="nudgeAmt(-5)">-5${u}</button>
+          <button type="button" class="step-btn" onclick="nudgeAmt(-10)">-10</button>
+          <button type="button" class="step-btn" onclick="nudgeAmt(-5)">-5</button>
           <div class="stepper-input-box">
             <input type="number" id="amt-input" inputmode="decimal" step="any" min="0" value="${state.selectedAmt}" oninput="onAmtInput(this.value)" />
             <span class="stepper-unit">${u}</span>
           </div>
-          <button type="button" class="step-btn" onclick="nudgeAmt(5)">+5${u}</button>
-          <button type="button" class="step-btn" onclick="nudgeAmt(10)">+10${u}</button>
+          <button type="button" class="step-btn" onclick="nudgeAmt(5)">+5</button>
+          <button type="button" class="step-btn" onclick="nudgeAmt(10)">+10</button>
         `;
       }
     }
@@ -3022,7 +2908,6 @@
       const per100 = {};
       NUTRIENTS.forEach((n) => {
         const raw = Math.max(0, Number(document.getElementById(`cf-${n.key}`).value) || 0);
-        // 若選「每 1 滴」，乘以 100 存為 per100 統一格式
         per100[n.key] = basis === "1drop" ? raw * 100 : raw;
       });
 
